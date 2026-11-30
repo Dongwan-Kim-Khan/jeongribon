@@ -2,7 +2,8 @@
    - 고정 목차(현재 위치 표시·읽음 ✓), 읽기 진도, 테마, D-day, 맨 위로
    - <script type="application/json" data-hb="종류"> 블록을 그린다:
      compare(표) · flow(흐름) · glossary(검색 사전) · quiz(문제: mc/ox/short/essay) · flash(암기 카드) · traps(함정)
-   - 기록(푼 문제·외운 카드·읽은 부분)은 이 브라우저 localStorage에만 남는다. 없어도 페이지는 그대로 동작. */
+   - 기록(푼 문제·외운 카드·읽은 부분)은 이 브라우저 localStorage에만 남는다. 없어도 페이지는 그대로 동작.
+   - 인쇄 모드(Ctrl+P·PDF본): 아래 '인쇄 모드' 블록 (window.HBprint) */
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -417,6 +418,247 @@
 
   const RENDER = { compare: renderCompare, flow: renderFlow, glossary: renderGlossary, quiz: renderQuiz, flash: renderFlash, traps: renderTraps };
   window.HBrender = RENDER;
+
+  /* ======================================================================
+     인쇄 모드 (Ctrl+P · PDF본) — 2026-11-30
+     ※ 이 블록은 혼자 돌아간다(위에서 h·$·$$·strip·CIRC·GL_ROWS·RENDER만 빌려 씀). 공개 저장소로 옮길 때 통째로 복사.
+     켜기: 브라우저 인쇄 직전(beforeprint) 자동, 또는 window.HBprint.enter()  ← _shared/scripts/export_pdf.py
+     끄기: afterprint 자동, 또는 window.HBprint.exit()
+     켜면
+       · <html class="hb-print">, 테마는 잠깐 밝게(data-theme="light"), <details>는 전부 펼침
+       · 문제(quiz): 화면 부품은 숨기고 문제·보기만 있는 사본을 전부(원래 순서·같은 번호)로 그림.
+         정답·해설은 맨 뒤 '정답 모음' (부 → 문제 묶음 → 번호)
+       · 암기 카드(flash): 앞면 | 뒷면 표 · 용어 사전(glossary): 검색·접기 없이 전체
+       · 움직이는 부품(.wg, HBextra가 그린 data-hb 부품, 연표·지도·인물 viz) 밑에 '(HTML 파일에서 직접 움직여 볼 수 있어요)'
+       · 릴스·노트 바로가기(data-reel · data-reel-base · data-note)는 숨김, 그래서 비게 된 '더 보기' 줄·묶음도 숨김
+       · 작은 상자·짧은 표(높이 360px 이하)와 그림·움직이는 부품(1100px 이하)에 .hbp-keep → 쪽 끝에서 두 동강 나지 않게
+     새로 만든 요소는 모두 [data-hbp] (화면에서는 CSS로 늘 숨김, 끌 때 지움), 숨긴 화면 요소는 .hbp-hide.
+     과목 쪽 보충: window.HBextra.print(on) 이 있으면 켤 때 true·끌 때 false로 부른다. window 'hb:print' 이벤트(detail.on)도 보낸다.
+     짝 스타일: hanbook.css 맨 끝 '인쇄 모드' 블록.
+     ====================================================================== */
+  window.HBprint = (function () {
+    // quiz·flash·glossary가 그린 요소 → 원래 JSON (사본은 화면 상태가 아니라 이것으로 그린다)
+    const SPEC = new WeakMap();
+    ["quiz", "flash", "glossary"].forEach(kind => {
+      const f = RENDER[kind];
+      RENDER[kind] = function (spec, sc) { const el = f(spec, sc); if (el && el.nodeType === 1) SPEC.set(el, spec); return el; };
+    });
+    const CAP = "(HTML 파일에서 직접 움직여 볼 수 있어요)";
+    const doc = document.documentElement;
+    let on = false, st = null;
+    const P = (tag, attrs, ...kids) => h(tag, Object.assign({ "data-hbp": "" }, attrs || {}), ...kids);
+    const qNum = (spec, it, i) => String(it.num || ((spec.numPrefix || "") + (i + 1) + "."));
+    const qKey = (it, i) => String(it.id ?? i + 1);
+
+    // 화면 요소에 인쇄용 class를 붙이고 기억 (끌 때 class 속성까지 원래대로)
+    function tag(el, c, list) { if (el && !el.classList.contains(c)) { list.push([el, el.hasAttribute("class")]); el.classList.add(c); } }
+    function hide(el) { tag(el, "hbp-hide", st.hidden); }
+    // 사본을 원본 바로 뒤에 넣고 원본은 숨김. 원본이 쓰던 id는 사본으로 옮긴다(본문 안 #링크가 사본으로 가게).
+    function swapIn(orig, copy) {
+      [copy, ...copy.querySelectorAll("[id]")].forEach(n => {
+        if (!n.id) return;
+        const ex = document.getElementById(n.id);
+        if (ex && ex !== n) { st.ids.push([ex, n.id]); ex.removeAttribute("id"); }
+      });
+      orig.after(copy);
+      hide(orig);
+    }
+    function nearHeading(el) {
+      for (let n = el; n && !(n.matches && n.matches("section.hb-sec")); n = n.parentElement) {
+        for (let p = n.previousElementSibling; p; p = p.previousElementSibling) if (/^H[2-5]$/.test(p.tagName)) return p.textContent.trim();
+      }
+      return "";
+    }
+    function secLabel(sec) {
+      if (!sec) return "";
+      const part = sec.querySelector(".part"), h2 = sec.querySelector("h2");
+      return [part && part.textContent.trim(), h2 && h2.textContent.trim()].filter(Boolean).join(" · ") || sec.getAttribute("data-nav") || "";
+    }
+
+    /* 문제 사본: 문제와 보기만 (답 상태 없음) */
+    function quizCopy(spec, label, ansId) {
+      const id = spec.id || "quiz";
+      const w = P("div", { class: "hbp-quiz", id: "qz-" + id });
+      w.append(h("div", { class: "hbp-qhead" }, spec.title ? h("b", { html: spec.title }) : h("b", null, label),
+        h("a", { class: "hbp-ref", href: "#" + ansId }, "정답·해설 → 맨 뒤 ‘정답 모음’")));
+      if (spec.intro) w.append(h("p", { class: "dim hbp-intro", html: spec.intro }));
+      (spec.items || []).forEach((it, i) => {
+        const q = h("div", { class: "hbp-qi", id: "q-" + id + "-" + qKey(it, i) });
+        const hd = h("div", { class: "qi-h" }, h("span", { class: "no" }, qNum(spec, it, i)));
+        if (it.tag) hd.append(h("span", { class: "tg" }, it.tag));
+        if (it.flag) hd.append(h("span", { class: "tg cov" }, it.flag));
+        if (it.sub) hd.append(h("span", { class: "tg" }, it.sub));
+        q.append(hd, h("div", { class: "qi-q", html: it.q || "" }));
+        (it.img || []).forEach(src => q.append(h("div", { class: "qi-img" }, h("img", { src, alt: "문제 그림" }))));
+        if (it.type === "mc") {
+          const ops = it.options || [];
+          const two = ops.length >= 4 && ops.every(o => strip(o).length <= 18);
+          q.append(h("ol", { class: "hbp-ops" + (two ? " two" : "") }, ops.map((o, k) => h("li", null, h("span", { class: "c" }, CIRC[k] || (k + 1) + ")"), h("span", { html: o })))));
+        } else if (it.type === "ox") q.append(h("div", { class: "hbp-ox" }, "O  /  X"));
+        else if (it.type === "type" || it.type === "short") q.append(h("div", { class: "hbp-line" }, "답"));
+        w.append(q);
+      });
+      return w;
+    }
+    /* 정답 모음 한 줄 */
+    function ansRow(spec, it, i) {
+      const b = h("div", { class: "hbp-ab" });
+      if (it.type === "mc") {
+        b.append(h("b", { class: "a" }, CIRC[it.answer - 1] || String(it.answer)));
+        const op = (it.options || [])[it.answer - 1];
+        if (op) b.append(" ", h("span", { class: "opt", html: op }));
+      } else if (it.type === "ox") b.append(h("b", { class: "a" }, it.answer));
+      else if (it.answer) b.append(h("b", { class: "a", html: it.answer }));
+      if (it.outline) b.append(h("div", { class: "hbp-ol" }, h("b", null, "답안 뼈대"), h("ol", null, it.outline.map(x => h("li", { html: x })))));
+      if (it.keywords) b.append(h("p", { class: "hbp-kw", html: "<b>꼭 쓸 말</b> " + it.keywords.map(k => `<span class="chip">${k}</span>`).join(" ") }));
+      if (it.explain) b.append(h("div", { class: "hbp-ex", html: it.explain }));
+      if (it.src) b.append(h("span", { class: "src" }, "근거 " + strip(it.src)));
+      return h("div", { class: "hbp-a" }, h("span", { class: "no" }, qNum(spec, it, i)), b);
+    }
+    function ansLen(it) {
+      if (it.outline) return 999;
+      const a = it.type === "mc" ? strip((it.options || [])[it.answer - 1] || "") : strip(String(it.answer ?? ""));
+      return a.length + strip(it.explain || "").length + (it.src ? 12 : 0);
+    }
+    function appendix(groups) {
+      if (!groups.length) return null;
+      const w = P("section", { class: "hb-sec hbp-ans", id: "hbp-answers" });
+      const in_ = h("div", { class: "wrap" }, h("span", { class: "part" }, "부록"), h("h2", null, "정답 모음"),
+        h("p", { class: "sub" }, "본문 문제의 정답과 해설이에요. 번호는 본문 문제 번호와 같아요. 묶음 이름을 누르면 그 문제로 가요."));
+      let lastSec;
+      groups.forEach(g => {
+        if (g.sec !== lastSec) { lastSec = g.sec; in_.append(h("h3", null, secLabel(g.sec) || "문제")); }
+        const items = g.spec.items || [];
+        const cols = items.length >= 6 && Math.max(0, ...items.map(ansLen)) <= 90;
+        in_.append(h("h4", { id: g.ansId }, h("a", { href: "#qz-" + (g.spec.id || "quiz") }, g.label), h("span", { class: "dim" }, ` · ${items.length}문제`)),
+          h("div", { class: "hbp-alist" + (cols ? " cols" : "") }, items.map((it, i) => ansRow(g.spec, it, i))));
+      });
+      w.append(in_);
+      return w;
+    }
+    /* 암기 카드 → 앞면 | 뒷면 표 (짧은 카드가 많으면 2단 목록) */
+    function flashCopy(spec) {
+      const cards = spec.cards || [];
+      const w = P("div", { class: "hbp-flash" });
+      w.append(h("div", { class: "hbp-fhead" }, spec.title ? h("b", { html: spec.title }) : null, h("span", { class: "dim" }, ` ${cards.length}장 · 왼쪽 앞면, 오른쪽 뒷면`)));
+      if (cards.length >= 8 && cards.every(c => strip(c.f).length <= 16 && strip(c.b).length <= 40)) {
+        w.append(h("div", { class: "hbp-fcols" }, cards.map((c, i) => h("div", { class: "hbp-fc" },
+          h("span", { class: "n" }, String(i + 1)), h("div", { class: "f", html: c.f }),
+          h("div", { class: "b" }, h("div", { html: c.b }), c.src ? h("span", { class: "src" }, strip(c.src)) : null)))));
+        return w;
+      }
+      w.append(h("table", { class: "hbp-ftable" },
+        h("thead", null, h("tr", null, h("th", null, ""), h("th", null, "앞면"), h("th", null, "뒷면"))),
+        h("tbody", null, cards.map((c, i) => h("tr", null, h("td", { class: "n" }, String(i + 1)), h("td", { class: "f", html: c.f }),
+          h("td", { class: "b" }, h("div", { html: c.b }), c.src ? h("span", { class: "src" }, strip(c.src)) : null))))));
+      return w;
+    }
+    /* 용어 사전 → 전체 목록 */
+    function glossCopy(spec) {
+      const groups = spec.groups || [{ name: "", terms: spec.terms || [] }];
+      const w = P("div", { class: "hbp-gl" }, h("p", { class: "gl-count" }, `용어 ${groups.reduce((a, g) => a + g.terms.length, 0)}개`));
+      groups.forEach(g => {
+        if (g.name) w.append(h("h3", { class: "gl-group", html: g.name }));
+        w.append(h("div", { class: "gl-terms" }, g.terms.map(t => {
+          const dl = h("dl");
+          GL_ROWS.forEach(([k, lab]) => { if (t[k]) dl.append(h("div", null, h("dt", null, lab), h("dd", { html: t[k] }))); });
+          return h("div", { class: "gl-term", id: t.id || null }, h("h4", { html: t.t + (t.en ? ` <span class="en">${t.en}</span>` : "") }), dl);
+        })));
+      });
+      return w;
+    }
+    /* 릴스·노트 바로가기 숨김 (PDF에서는 열리지 않음) */
+    function hideLinks() {
+      $$("a[data-reel], a[data-reel-base], a[data-note], .links a:not([href])").forEach(hide);
+      $$(".links").forEach(row => {
+        if (Array.from(row.querySelectorAll("a")).some(a => !a.classList.contains("hbp-hide"))) return;
+        hide(row);
+        let top = null;
+        for (let p = row.parentElement; p && !p.matches("section, main, body, .wrap, .chunk, details, .card, .box, .say, .ex, .warn, .ext, li"); p = p.parentElement) {
+          if (Array.from(p.children).every(k => k.classList.contains("hbp-hide") || /^H[2-6]$/.test(k.tagName))) { hide(p); top = p; } else break;
+        }
+        if (top && !top.parentElement.querySelector(":scope > .hbp-cap.hbp-lk")) top.after(P("p", { class: "hbp-cap hbp-lk" }, "(릴스·노트 바로가기는 HTML 파일에서 열 수 있어요)"));
+      });
+    }
+    // 쪽 끝에서 작은 상자(테두리·둥근 바탕·왼쪽 굵은 선·짧은 표, 높이 360px 이하)와 그림·부품(1100px 이하)이 두 쪽으로 쪼개지지 않게 (.hbp-keep)
+    function keepBoxes() {
+      ($("main") || document.body).querySelectorAll("*").forEach(el => {
+        if (!(el instanceof HTMLElement)) return;
+        const ht = el.offsetHeight;
+        const fig = el.matches(".wg, .viz-block, figure, .oldfig");   // 그림·움직이는 부품은 한 쪽 가까이까지 통째로
+        if (!ht || ht > (fig ? 1100 : 360)) return;
+        const cs = getComputedStyle(el);
+        if (!/^(block|flex|grid|list-item|flow-root)$/.test(cs.display)) return;
+        const px = v => parseFloat(v) || 0;
+        const boxed = fig || el.matches(".tbl, table, .flow") || (px(cs.borderTopWidth) > 0 && px(cs.borderBottomWidth) > 0) || px(cs.borderLeftWidth) >= 3 ||
+          (cs.backgroundColor !== "rgba(0, 0, 0, 0)" && px(cs.borderTopLeftRadius) > 0);
+        if (boxed) tag(el, "hbp-keep", st.kept);
+      });
+    }
+    function captions() {
+      const builtin = new Set(["compare", "flow", "glossary", "quiz", "flash", "traps"]);
+      const t = new Set($$(".wg, .viz-block.viz-map, .viz-block.viz-timeline, .viz-block.viz-people"));
+      $$('script[type="application/json"][data-hb]').forEach(sc => {
+        const n = sc.nextElementSibling;
+        if (!builtin.has(sc.getAttribute("data-hb")) && n && n.tagName !== "SCRIPT") t.add(n);
+      });
+      t.forEach(el => {
+        for (let p = el.parentElement; p; p = p.parentElement) if (t.has(p)) return;   // 바깥 부품에만 한 번
+        if (el.closest(".hbp-hide")) return;
+        el.after(P("p", { class: "hbp-cap" }, CAP));
+      });
+    }
+
+    function enter() {
+      if (on) return;
+      on = true;
+      st = { theme: doc.getAttribute("data-theme"), hidden: [], opened: [], ids: [], kept: [] };
+      doc.classList.add("hb-print");
+      doc.setAttribute("data-theme", "light");
+      window.dispatchEvent(new Event("hb:theme"));
+      $$("img[loading=lazy]").forEach(im => { im.loading = "eager"; });
+      const groups = [];
+      let n = 0;
+      $$(".qz").forEach(el => {
+        const spec = SPEC.get(el);
+        if (!spec) return;
+        const label = spec.title ? strip(spec.title) : (nearHeading(el) || "문제");
+        const ansId = "hbp-ans-" + (++n);
+        swapIn(el, quizCopy(spec, label, ansId));
+        groups.push({ sec: el.closest("section.hb-sec"), label, ansId, spec });
+      });
+      $$(".fcw").forEach(el => { const spec = SPEC.get(el); if (spec) swapIn(el, flashCopy(spec)); });
+      $$(".gl").forEach(el => { const spec = SPEC.get(el); if (spec) swapIn(el, glossCopy(spec)); });
+      const ap = appendix(groups);
+      if (ap) ($("main") || document.body).append(ap);
+      hideLinks();
+      captions();
+      $$("details:not([open])").forEach(d => { d.open = true; st.opened.push(d); });
+      keepBoxes();
+      try { if (window.HBextra && typeof window.HBextra.print === "function") window.HBextra.print(true); } catch (e) { console.error(e); }
+      window.dispatchEvent(new CustomEvent("hb:print", { detail: { on: true } }));
+    }
+    function exit() {
+      if (!on) return;
+      on = false;
+      try { if (window.HBextra && typeof window.HBextra.print === "function") window.HBextra.print(false); } catch (e) { console.error(e); }
+      $$("[data-hbp]").forEach(x => x.remove());
+      const untag = c => ([x, had]) => { x.classList.remove(c); if (!had) x.removeAttribute("class"); };
+      st.hidden.forEach(untag("hbp-hide"));
+      st.kept.forEach(untag("hbp-keep"));
+      st.opened.forEach(d => { d.open = false; });
+      st.ids.forEach(([el, id]) => { el.id = id; });
+      if (st.theme == null) doc.removeAttribute("data-theme"); else doc.setAttribute("data-theme", st.theme);
+      doc.classList.remove("hb-print");
+      window.dispatchEvent(new Event("hb:theme"));
+      window.dispatchEvent(new CustomEvent("hb:print", { detail: { on: false } }));
+      st = null;
+    }
+    addEventListener("beforeprint", enter);
+    addEventListener("afterprint", exit);
+    return { enter, exit, get on() { return on; } };
+  })();
+  /* ====================== 인쇄 모드 끝 ====================== */
 
   function init() {
     $$('script[type="application/json"][data-hb]').forEach(sc => {

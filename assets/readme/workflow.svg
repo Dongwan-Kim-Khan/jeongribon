@@ -88,8 +88,7 @@
       <text x="75" y="148" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">정리본</text>
     </g>
     <text x="1065" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">HTML 한 파일</text>
-    <!-- TODO-PDF: export_pdf.py 동기화 뒤 "+ PDF"로 바꾼다 -->
-    <text x="1065" y="324" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">(PDF는 준비 중)</text>
+    <text x="1065" y="324" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">+ PDF본</text>
 
     <!-- 범례 -->
     <rect x="356" y="354" width="22" height="22" rx="6" fill="#1C1B19"/>
