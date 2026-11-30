@@ -1,0 +1,54 @@
+<section class="hb-sec" id="eq" data-nav="균형"><div class="wrap">
+  <span class="part">4부 · 핵심</span>
+  <h2>균형 — 두 곡선이 만나는 곳</h2>
+  <p class="sub">가격이 어디서 멈추는지, 무엇이 바뀌면 어디로 옮겨 가는지. 그래프 두 개를 직접 움직여 보면 외울 게 거의 없어.</p>
+
+  <div class="chunk">
+    <p class="q1">가격은 왜 하필 그 자리에서 멈출까?</p>
+    <p>사려는 양과 팔려는 양이 <b>딱 같아지는 점</b>을 <span class="chip">균형</span>이라고 해. 그때 가격이 <span class="chip">균형가격</span>, 거래되는 양이 <span class="chip">균형거래량</span>이야. <span class="ts">노트 28줄</span></p>
+    <p>균형보다 비싸면 안 팔리고 남아(<span class="chip">초과공급</span>) → 가게가 값을 내려. <span class="ts">노트 29줄</span> 균형보다 싸면 사려는 사람이 줄을 서(<span class="chip">초과수요</span>) → 값이 올라가. <span class="ts">노트 30줄</span> 그래서 가격은 <b>스스로 균형 쪽으로</b> 움직여. <span class="ts">노트 31줄</span></p>
+
+    <div class="wg" data-wg="sd" data-mode="price">
+      <div class="ttl">움직여 보기 ① 가격을 직접 정해 봐</div>
+      <p class="how">슬라이더로 떡볶이 값을 바꾸면 사려는 양(파랑)과 팔려는 양(주황)이 얼마나 벌어지는지 보여. 빨간 띠 = 모자람, 파란 띠 = 남음. <span class="ts">노트 29~30줄 · 42~46줄</span></p>
+      <p class="legend"><span><i class="d"></i>수요 D</span><span><i class="s"></i>공급 S</span></p>
+    </div>
+  </div>
+
+  <div class="chunk">
+    <h3>숫자로 확인하기</h3>
+    <div class="formulas">
+      <div class="formula"><span class="nm">수요</span><span class="f">Q<sub>d</sub> = 100 − 10P</span><p>값이 천 원 오를 때마다 10그릇 덜 사. <span class="ts">노트 42줄</span></p></div>
+      <div class="formula"><span class="nm">공급</span><span class="f">Q<sub>s</sub> = −20 + 20P</span><p>값이 천 원 오를 때마다 20그릇 더 팔려고 해. <span class="ts">노트 43줄</span></p></div>
+      <div class="formula"><span class="nm">균형</span><span class="f">P = 4, Q = 60</span><p>두 식을 같게 놓아: 100 − 10P = −20 + 20P → 30P = 120. <span class="ts">노트 44줄</span></p></div>
+    </div>
+    <details class="fold"><summary>가격이 3이면? 5면? <span class="dim">손으로 계산</span></summary><div class="in">
+      <p>P = 3 → Q<sub>d</sub> = 70, Q<sub>s</sub> = 40 → <b>30그릇 모자람</b>(초과수요). <span class="ts">노트 45줄</span></p>
+      <p>P = 5 → Q<sub>d</sub> = 50, Q<sub>s</sub> = 80 → <b>30그릇 남음</b>(초과공급). <span class="ts">노트 46줄</span></p>
+    </div></details>
+  </div>
+
+  <div class="chunk">
+    <h3>무엇이 바뀌면 균형도 옮겨 가</h3>
+    <p>문제에 "○○가 일어났다. 가격과 거래량은?"이 나오면 이 3단계로 풀어. <span class="ts">노트 34~36줄</span></p>
+    <script type="application/json" data-hb="flow">{"steps": [
+      {"num": "1단계", "title": "누가 움직이나", "body": "수요? 공급? 둘 다?"},
+      {"num": "2단계", "title": "어느 쪽으로", "body": "오른쪽(증가)? 왼쪽(감소)?"},
+      {"num": "3단계", "title": "비교", "body": "새 균형 vs 옛 균형", "tone": "hit"}
+    ]}</script>
+
+    <div class="wg" data-wg="sd" data-mode="shift">
+      <div class="ttl">움직여 보기 ② 곡선을 옮겨 봐</div>
+      <p class="how">슬라이더로 수요·공급 곡선을 옆으로 밀거나, 아래 상황 버튼을 눌러 봐. 흐린 점선이 처음 곡선, 진한 선이 옮겨 간 곡선이야. <span class="ts">노트 17·25·37~39줄</span></p>
+      <p class="legend"><span><i class="d"></i>수요 D</span><span><i class="s"></i>공급 S</span></p>
+    </div>
+
+    <script type="application/json" data-hb="compare">{"title": "네 가지 경우 (그래프로 하나씩 확인해 봐)", "headers": ["무엇이", "가격", "거래량"], "narrow": true, "rows": [
+      ["수요 증가", "오름 ▲", "늘어남 ▲"],
+      ["수요 감소", "내림 ▼", "줄어듦 ▼"],
+      ["공급 증가", "내림 ▼", "늘어남 ▲"],
+      ["공급 감소", "오름 ▲", "줄어듦 ▼"]
+    ], "source": {"ref": "노트 37~38줄"}}</script>
+    <div class="say"><span class="lab">시험장 답</span><p>수요와 공급이 동시에 증가하면 균형거래량은 증가하지만, 균형가격은 두 곡선이 이동한 크기에 따라 오를 수도 내릴 수도 있어 알 수 없다. <span class="ts">노트 39줄</span></p></div>
+  </div>
+</div></section>

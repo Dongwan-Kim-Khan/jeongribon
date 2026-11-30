@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">정리본이 만들어지는 순서</title>
+  <desc id="desc">수업 자료에서 내 컴퓨터가 글을 뽑고 녹음을 받아 적는다. AI가 시험에 나올 것을 골라 쉬운 설명, 근거 칩, 문제, 그래프 코드를 쓴다. 내 컴퓨터가 파일 하나로 묶고 폰과 노트북 크기로 열어 사진을 찍으면, AI가 사진을 보고 고친다. 결과는 HTML 정리본 한 파일.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#D9D0C0"/>
+    </pattern>
+    <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2F6FD6"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="400" rx="28" fill="#F3EDE2"/>
+  <rect width="1200" height="400" rx="28" fill="url(#dots)"/>
+
+  <g font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+    <!-- 고치기 고리 (점검 → 쓰기) -->
+    <path d="M879 92 V60 H507 V86" fill="none" stroke="#2F6FD6" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+    <rect x="603" y="44" width="180" height="32" rx="16" fill="#F3EDE2"/>
+    <text x="693" y="67" text-anchor="middle" font-size="20" font-weight="900" fill="#2F6FD6">사진 보고 AI가 고침</text>
+
+    <!-- 1 자료 -->
+    <g transform="translate(60 96)">
+      <rect width="150" height="170" rx="20" fill="#FFFFFF" stroke="#1C1B19" stroke-width="3"/>
+      <path d="M52 30 H90 L106 46 V104 H52 Z M90 30 V46 H106" fill="none" stroke="#1C1B19" stroke-width="4" stroke-linejoin="round"/>
+      <text x="75" y="142" text-anchor="middle" font-size="24" font-weight="900" fill="#1C1B19">수업 자료</text>
+    </g>
+    <text x="135" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">PDF · PPT · 필기</text>
+    <text x="135" y="324" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">녹음</text>
+
+    <path d="M216 181 h24" stroke="#2F6FD6" stroke-width="4" stroke-linecap="round"/>
+    <!-- 2 글 뽑기 -->
+    <g transform="translate(246 96)">
+      <rect width="150" height="170" rx="20" fill="#FFFFFF" stroke="#2F6FD6" stroke-width="3"/>
+      <g font-size="15" font-weight="800" fill="#2F6FD6" font-family="ui-monospace,Consolas,monospace">
+        <text x="30" y="48">12</text><text x="30" y="72">13</text><text x="30" y="96">14</text>
+      </g>
+      <path d="M58 43 H120 M58 67 H110 M58 91 H122" stroke="#1C1B19" stroke-width="5" stroke-linecap="round"/>
+      <text x="75" y="142" text-anchor="middle" font-size="24" font-weight="900" fill="#1C1B19">글 뽑기</text>
+    </g>
+    <text x="321" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">쪽·줄 번호 붙이기</text>
+    <text x="321" y="324" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">녹음 받아쓰기(선택)</text>
+
+    <path d="M402 181 h24" stroke="#2F6FD6" stroke-width="4" stroke-linecap="round"/>
+    <!-- 3 고르고 쓰기 (AI) -->
+    <g transform="translate(432 96)">
+      <rect width="150" height="170" rx="20" fill="#1C1B19"/>
+      <path d="M34 40 H116 M34 62 H100 M34 84 H112" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+      <rect x="34" y="96" width="44" height="14" rx="5" fill="#FFB020"/>
+      <text x="75" y="148" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">고르고 쓰기</text>
+    </g>
+    <text x="507" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">기초 입문 · 근거 칩</text>
+    <text x="507" y="324" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">문제 · 그래프 코드</text>
+
+    <path d="M588 181 h24" stroke="#2F6FD6" stroke-width="4" stroke-linecap="round"/>
+    <!-- 4 묶기 -->
+    <g transform="translate(618 96)">
+      <rect width="150" height="170" rx="20" fill="#FFFFFF" stroke="#2F6FD6" stroke-width="3"/>
+      <rect x="30" y="30" width="26" height="34" rx="4" fill="none" stroke="#1C1B19" stroke-width="3.5"/>
+      <rect x="62" y="30" width="26" height="34" rx="4" fill="none" stroke="#1C1B19" stroke-width="3.5"/>
+      <rect x="94" y="30" width="26" height="34" rx="4" fill="none" stroke="#1C1B19" stroke-width="3.5"/>
+      <path d="M43 70 L75 86 M75 70 V86 M107 70 L75 86" stroke="#2F6FD6" stroke-width="3" stroke-linecap="round"/>
+      <rect x="60" y="88" width="30" height="26" rx="4" fill="#2F6FD6"/>
+      <text x="75" y="148" text-anchor="middle" font-size="24" font-weight="900" fill="#1C1B19">묶기</text>
+    </g>
+    <text x="693" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">파일 하나로</text>
+    <text x="693" y="324" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">build.py</text>
+
+    <path d="M774 181 h24" stroke="#2F6FD6" stroke-width="4" stroke-linecap="round"/>
+    <!-- 5 화면 점검 -->
+    <g transform="translate(804 96)">
+      <rect width="150" height="170" rx="20" fill="#FFFFFF" stroke="#2F6FD6" stroke-width="3"/>
+      <rect x="28" y="30" width="30" height="56" rx="6" fill="none" stroke="#1C1B19" stroke-width="3.5"/>
+      <rect x="66" y="38" width="58" height="38" rx="4" fill="none" stroke="#1C1B19" stroke-width="3.5"/>
+      <path d="M58 84 H132" stroke="#1C1B19" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M58 104 L70 114 L92 94" fill="none" stroke="#23824F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="75" y="148" text-anchor="middle" font-size="24" font-weight="900" fill="#1C1B19">화면 점검</text>
+    </g>
+    <text x="879" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">폰·노트북·어둡게</text>
+    <text x="879" y="324" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">check.py</text>
+
+    <path d="M960 181 h24" stroke="#2F6FD6" stroke-width="4" stroke-linecap="round"/>
+    <!-- 6 정리본 -->
+    <g transform="translate(990 96)">
+      <rect width="150" height="170" rx="20" fill="#2F6FD6"/>
+      <rect x="42" y="24" width="66" height="88" rx="8" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M52 92 L66 72 L80 82 L98 54" fill="none" stroke="#FFB020" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M54 40 H96" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <text x="75" y="148" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">정리본</text>
+    </g>
+    <text x="1065" y="300" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">HTML 한 파일</text>
+    <!-- TODO-PDF: export_pdf.py 동기화 뒤 "+ PDF"로 바꾼다 -->
+    <text x="1065" y="324" text-anchor="middle" font-size="19" font-weight="700" fill="#3A3833">(PDF는 준비 중)</text>
+
+    <!-- 범례 -->
+    <rect x="356" y="354" width="22" height="22" rx="6" fill="#1C1B19"/>
+    <text x="386" y="372" font-size="19" font-weight="800" fill="#1C1B19">AI가 하는 것</text>
+    <rect x="548" y="354" width="22" height="22" rx="6" fill="#FFFFFF" stroke="#2F6FD6" stroke-width="3"/>
+    <text x="578" y="372" font-size="19" font-weight="800" fill="#1C1B19">내 컴퓨터가 하는 것 · 무료 · 자료를 인터넷에 안 올림</text>
+  </g>
+</svg>

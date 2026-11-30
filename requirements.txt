@@ -1,0 +1,5 @@
+# 파이썬 3.10~3.14 (3.12 권장). 설치: python -m pip install -r requirements.txt
+playwright>=1.45       # 만든 정리본을 폰·노트북 폭으로 열어 점검하고 사진 찍기. Apache-2.0
+Pillow>=10.0           # 정리본에 넣는 그림 줄이기(WebP). MIT-CMU
+pypdf>=4.0             # PDF 자료에서 글자 뽑기. BSD-3-Clause
+python-pptx>=0.6.23    # PPTX 자료에서 글자 뽑기. MIT

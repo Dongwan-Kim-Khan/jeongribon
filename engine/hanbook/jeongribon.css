@@ -1,0 +1,15 @@
+/* jeongribon.css — 이 레포에서만 덧붙이는 모양.
+   hanbook.css·hanbook.js는 원본 그대로 두고(나중에 원본과 맞춰 갈아 끼움), 레포에서 바꾸고 싶은 건 여기에만 쓴다.
+   build.py가 hanbook.css 다음, 각 정리본의 extra.css 앞에 넣는다. */
+
+/* 맨 위 한 줄: 'AI가 만든 정리예요…' (page.html 메타 "notice": false 면 안 나옴) */
+.jb-notice{background:var(--warn-bg); color:var(--warn); border-bottom:1px solid var(--warn-line); font-size:.8125rem; font-weight:700; line-height:1.5; padding-block:7px; text-align:center}
+.jb-notice .wrap{max-width:1040px}
+.jb-notice .wrap::before{content:"!"; display:inline-grid; place-items:center; width:1.35em; height:1.35em; margin-right:6px; border-radius:50%; background:var(--warn); color:var(--bg); font-size:.78em; font-weight:900; vertical-align:1px}
+
+/* 예시 시험 상자처럼 날짜 대신 글자를 넣을 때 */
+.exam .dd:not([data-dday]){font-size:1.15rem}
+
+@media print{
+  .jb-notice{background:none; color:#000; border:1px solid #999; border-radius:6px; margin:0 0 8px}
+}

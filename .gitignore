@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+models/
+.claude/
+.agents/
+my_books/*/
+**/_check/
+**/_text/
+*.tmp

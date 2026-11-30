@@ -1,0 +1,31 @@
+MIT License
+
+Copyright (c) 2026 Dongwan-Kim-Khan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+이 레포의 코드(engine/, skills/, examples/)에만 적용돼요. 함께 쓰는 것들은 각자의 라이선스를 따라요:
+- Playwright: Apache-2.0
+- Pillow: MIT-CMU (HPND)
+- pypdf: BSD-3-Clause
+- python-pptx: MIT
+- faster-whisper(선택): MIT / whisper 모델: MIT
+- Pretendard 글꼴(정리본이 링크로 불러옴): SIL Open Font License
+정리본을 만들 때 넣은 수업 자료의 권리는 원래 저작자에게 있어요. 만든 정리본은 개인 공부용으로 쓰고, 남에게 나눌 때는 수업 자료 이용 규칙을 먼저 확인하세요.

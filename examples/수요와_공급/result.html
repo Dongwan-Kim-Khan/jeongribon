@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="generator" content="jeongribon (움직이는 정리본)">
+<title>수요와 공급 — 움직이는 정리본 (예시)</title>
+<meta name="description" content="직접 쓴 경제 기초 노트 한 장으로 만든 예시 정리본: 쉬운 설명, 움직이는 그래프, 바로 채점되는 문제, 암기 카드">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* hanbook.css — '기말 한 권' 공용 스타일 (2026-11-29)
+   한 과목 = 한 파일. 읽기 칼럼 하나, 위에 고정 목차, 실제 용어는 칩, 시험장에서 쓸 문장은 '시험장 답' 상자.
+   색은 무채색 + 과목 색 하나(--accent). 과목 색은 build_hanbook.py가 :root에 넣는다. */
+:root{
+  --bg:#FFFFFF; --panel:#F3F4F6; --panel2:#F8F9FA; --fg:#23272E; --muted:#5F6772; --faint:#8A929D; --line:#DADDE2;
+  --accent:#1F5BBF; --accent-ui:#2F6FD6; --tint:#E6EEFB; --on-accent:#FFFFFF;
+  --say-bg:#F6F8FA; --warn:#B4452F; --warn-bg:#FDF0EC; --warn-line:#EBA896;
+  --ok:#23824F; --ok-bg:#E6F4EC; --bad:#C0392B; --bad-bg:#FBEAE8;
+  --ext:#0F766E; --ext-bg:#E7F5F3; --ext-line:#8FCFC6;
+  --font-body:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --font-head:var(--font-body);
+  --step:clamp(1rem,.97rem + .18vw,1.0625rem);
+  --radius:12px; --wrap:800px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15171A; --panel:#1F2226; --panel2:#1A1D20; --fg:#E7E9EC; --muted:#A3AAB3; --faint:#7E8690; --line:#33373C;
+  --accent:var(--accent-d,#8DB4FF); --accent-ui:var(--accent-ui-d,#5B8FF0); --tint:var(--tint-d,#1B2A44); --on-accent:#0E1013;
+  --say-bg:#1B1E21; --warn:#FF9B82; --warn-bg:#2E1F1B; --warn-line:#7A3F31;
+  --ok:#6CC58F; --ok-bg:#16291F; --bad:#FF8A7A; --bad-bg:#2E1A18;
+  --ext:#6FD1C4; --ext-bg:#132826; --ext-line:#2E6660;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15171A; --panel:#1F2226; --panel2:#1A1D20; --fg:#E7E9EC; --muted:#A3AAB3; --faint:#7E8690; --line:#33373C;
+  --accent:var(--accent-d,#8DB4FF); --accent-ui:var(--accent-ui-d,#5B8FF0); --tint:var(--tint-d,#1B2A44); --on-accent:#0E1013;
+  --say-bg:#1B1E21; --warn:#FF9B82; --warn-bg:#2E1F1B; --warn-line:#7A3F31;
+  --ok:#6CC58F; --ok-bg:#16291F; --bad:#FF8A7A; --bad-bg:#2E1A18;
+  --ext:#6FD1C4; --ext-bg:#132826; --ext-line:#2E6660;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:72px; -webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important; animation:none!important}}
+body{margin:0; background:var(--bg); color:var(--fg); font-family:var(--font-body); font-size:var(--step); line-height:1.75; word-break:keep-all; overflow-wrap:break-word}
+.wrap{max-width:var(--wrap); margin:0 auto; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+a:focus-visible,input:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent-ui); outline-offset:2px; border-radius:6px}
+img{max-width:100%; height:auto}
+button{font:inherit; color:inherit}
+h1,h2,h3,h4{font-family:var(--font-head); text-wrap:balance; line-height:1.35; margin:0; letter-spacing:-.01em}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px; padding-left:1.3em}
+li{margin-bottom:5px}
+b,strong{font-weight:700}
+small{font-size:.85em}
+sub,sup{line-height:0}
+
+/* ---------- 고정 목차 ---------- */
+.hb-nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:saturate(1.4) blur(8px); -webkit-backdrop-filter:saturate(1.4) blur(8px); border-bottom:1px solid var(--line)}
+.hb-nav .wrap{display:flex; gap:4px; align-items:center; overflow-x:auto; padding-block:8px; scrollbar-width:none; max-width:1040px}
+.hb-nav .wrap::-webkit-scrollbar{display:none}
+.hb-nav a{flex:0 0 auto; text-decoration:none; color:var(--muted); font-size:.875rem; font-weight:600; padding:5px 11px; border-radius:999px; white-space:nowrap}
+.hb-nav a:hover{color:var(--fg); background:var(--panel)}
+.hb-nav a.on{color:var(--on-accent); background:var(--accent-ui)}
+.hb-nav a.read::after{content:" ✓"; font-weight:700}
+.hb-nav .home{color:var(--fg); font-weight:800}
+.hb-nav .tools{flex:0 0 auto; margin-left:auto; display:flex; gap:6px; padding-left:8px}
+.hb-btn{font:inherit; font-size:.8125rem; font-weight:700; color:var(--fg); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; white-space:nowrap; line-height:1.4}
+.hb-btn:hover{border-color:var(--accent-ui)}
+.hb-btn.pri{background:var(--accent-ui); border-color:var(--accent-ui); color:var(--on-accent)}
+.hb-btn[aria-pressed="true"]{background:var(--tint); border-color:var(--accent-ui); color:var(--accent)}
+.hb-bar{height:3px; background:transparent}
+.hb-bar i{display:block; height:100%; width:0; background:var(--accent-ui); transition:width .15s linear}
+
+/* ---------- 머리 ---------- */
+header.hb-top{padding-block:36px 20px}
+.eyebrow{font-size:.8125rem; letter-spacing:.04em; color:var(--muted); margin:0 0 8px; font-weight:600}
+h1{font-size:clamp(1.75rem,1.35rem + 1.7vw,2.45rem); font-weight:800}
+.lede{color:var(--muted); margin:14px 0 0; max-width:64ch}
+.exam{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; align-items:center; margin:20px 0 0; padding:14px 16px; border:1px solid var(--line); border-left:4px solid var(--accent-ui); border-radius:var(--radius); background:var(--panel2)}
+.exam .dd{font-size:1.6rem; font-weight:800; color:var(--accent); line-height:1.1; font-variant-numeric:tabular-nums}
+.exam .when{font-weight:700}
+.exam .fmt{grid-column:1 / -1; color:var(--muted); font-size:.92rem}
+@media (max-width:520px){.exam{grid-template-columns:1fr}}
+.progress{display:flex; align-items:center; gap:10px; margin:14px 0 0; font-size:.9rem; color:var(--muted)}
+.progress .track{flex:1; height:8px; border-radius:99px; background:var(--panel); overflow:hidden; max-width:320px}
+.progress .track i{display:block; height:100%; width:0; background:var(--accent-ui); border-radius:99px; transition:width .3s}
+.order{list-style:none; padding:0; margin:18px 0 0; display:grid; gap:8px; counter-reset:o}
+.order li{display:block; position:relative; padding-left:2.7em; min-height:2em; margin:0; counter-increment:o}
+.order li::before{content:counter(o); position:absolute; left:0; top:.1em; width:2em; font-weight:800; text-align:center; border:1px solid var(--line); border-radius:8px; line-height:1.9; font-size:.9rem}
+.order li.key::before{background:var(--accent-ui); border-color:var(--accent-ui); color:var(--on-accent)}
+.order a{font-weight:700}
+
+/* ---------- 부(section) ---------- */
+section.hb-sec{padding-block:36px 28px; border-top:1px solid var(--line)}
+section.hb-sec > .wrap > h2{font-size:clamp(1.4rem,1.22rem + .75vw,1.8rem); margin-bottom:6px}
+.part{display:block; font-size:.8125rem; letter-spacing:.05em; color:var(--accent); font-weight:800; margin-bottom:6px}
+.sub{color:var(--muted); margin:0 0 20px; max-width:64ch}
+h3{font-size:1.18rem; margin:30px 0 10px}
+h4{font-size:1.02rem; margin:18px 0 6px}
+.chunk{padding-block:18px 6px}
+.chunk + .chunk{border-top:1px dashed var(--line)}
+.chunk > h3:first-child{margin-top:0}
+.q1{font-weight:700; color:var(--fg); background:var(--tint); border-radius:10px; padding:10px 14px; margin:6px 0 14px}
+.q1::before{content:"이 장의 질문 "; color:var(--accent); font-weight:800; font-size:.85em; margin-right:4px}
+.tagline{display:inline-block; font-size:.75rem; font-weight:700; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:1px 10px; margin:0 4px 8px 0; font-variant-numeric:tabular-nums}
+
+/* ---------- 글 속 부품 ---------- */
+.chip{display:inline; font-size:.9em; font-weight:700; color:var(--accent); background:var(--tint); padding:1px 7px; margin:0 1px; border-radius:5px; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.ts{display:inline-block; font-size:.72rem; font-family:ui-monospace,Consolas,monospace; color:var(--muted); background:var(--panel); border-radius:4px; padding:0 5px; margin-left:3px; white-space:normal; max-width:100%; vertical-align:1px; font-weight:500}
+body.hide-ts .ts{display:none}
+.eq{font-family:"Cambria Math","Times New Roman",serif; font-style:italic; font-weight:600; white-space:nowrap}
+.mark{background:linear-gradient(transparent 60%,var(--tint) 60%); font-weight:700}
+.dim{color:var(--muted)}
+
+.say,.ex:not([class*="viz-"]),.warn:not([class*="viz-"]),.ext:not([class*="viz-"]),.prof,.formula,.card,.box{max-width:68ch; border-radius:var(--radius); margin:12px 0}
+.say{background:var(--say-bg); border:1px solid var(--line); padding:12px 16px}
+.say .lab,.ex .lab,.warn .lab,.ext .lab,.box .lab{display:block; font-size:.75rem; letter-spacing:.05em; font-weight:800; color:var(--muted); margin-bottom:2px}
+.say .lab{color:var(--accent)}
+.say p:last-child,.ex p:last-child,.warn p:last-child,.ext p:last-child,.box p:last-child{margin-bottom:0}
+.ex:not([class*="viz-"]){background:var(--panel); padding:12px 16px}
+.box{border:1px solid var(--line); padding:12px 16px}
+.warn:not([class*="viz-"]){background:var(--warn-bg); border:1px solid var(--warn-line); padding:12px 16px}
+.warn .lab{color:var(--warn)}
+.ext:not([class*="viz-"]){background:var(--ext-bg); border:1px solid var(--ext-line); padding:12px 16px}
+.ext .lab{color:var(--ext)}
+.prof{border-left:4px solid var(--accent-ui); background:var(--panel2); padding:10px 14px}
+.prof::before{content:"교수님"; display:block; font-size:.72rem; letter-spacing:.05em; font-weight:800; color:var(--accent); margin-bottom:2px}
+.prof q{quotes:"“" "”"; font-weight:600}
+.formula{border:1px solid var(--accent-ui); padding:14px 16px; background:var(--bg)}
+.formula .f{font-family:"Cambria Math","Times New Roman",serif; font-size:1.35rem; font-weight:700; color:var(--accent); line-height:1.4; display:block; margin:2px 0 6px; overflow-wrap:anywhere}
+.formula .nm{font-size:.8rem; font-weight:800; color:var(--muted); letter-spacing:.04em}
+.formula p{margin:0}
+.formulas{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; margin:12px 0}
+.formulas .formula{margin:0; max-width:none}
+
+/* 개념 카드: 뜻 / 예 / 시험에서 */
+.card{border:1px solid var(--line); padding:14px 16px; background:var(--bg)}
+.card h4{margin:0 0 8px; font-size:1.05rem; display:flex; gap:8px; flex-wrap:wrap; align-items:baseline}
+.card h4 .ts{margin-left:auto}
+.card dl{margin:0; display:grid; gap:6px}
+.card dl > div{display:grid; grid-template-columns:4.8em 1fr; gap:10px}
+.card dt{font-size:.78rem; font-weight:800; color:var(--muted); padding-top:4px}
+.card dd{margin:0; min-width:0}
+.card dd p:last-child{margin:0}
+.cards{display:grid; gap:10px}
+@media (min-width:760px){.cards.two{grid-template-columns:1fr 1fr} .cards.two .card{max-width:none}}
+@media (max-width:520px){.card dl > div{grid-template-columns:1fr; gap:0}}
+
+/* 접기 */
+details.fold{border:1px solid var(--line); border-radius:var(--radius); margin:12px 0; max-width:68ch; background:var(--bg)}
+details.fold > summary{cursor:pointer; list-style:none; padding:11px 16px; font-weight:700; display:flex; gap:10px; align-items:center}
+details.fold > summary::-webkit-details-marker{display:none}
+details.fold > summary::before{content:"+"; display:inline-grid; place-items:center; width:1.4em; height:1.4em; border-radius:6px; background:var(--panel); color:var(--accent); font-weight:800; flex:0 0 auto}
+details.fold[open] > summary::before{content:"−"}
+details.fold > summary .dim{font-weight:500; font-size:.88rem; margin-left:auto}
+details.fold > .in{padding:0 16px 14px}
+details.fold.wide{max-width:none}
+
+/* 연결 버튼 줄 */
+.links{display:flex; flex-wrap:wrap; gap:6px; margin:12px 0}
+.links a,.lnk{display:inline-flex; gap:6px; align-items:center; font-size:.84rem; font-weight:600; text-decoration:none; color:var(--fg); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:4px 12px; line-height:1.5}
+.links a:hover,.lnk:hover{border-color:var(--accent-ui); color:var(--accent)}
+.links a.reel{background:var(--accent-ui); border-color:var(--accent-ui); color:var(--on-accent)}
+.links a.reel::before{content:"▶"; font-size:.75em}
+.links a.alt{background:transparent; font-weight:500; color:var(--muted)}
+.links .lab{font-size:.75rem; font-weight:800; color:var(--muted); align-self:center; margin-right:2px}
+
+/* 표 */
+.tbl{overflow-x:auto; margin:12px 0 14px; -webkit-overflow-scrolling:touch}
+.tbl table{border-collapse:collapse; width:100%; min-width:480px; font-size:.93rem; line-height:1.6}
+.tbl caption{caption-side:top; text-align:left; font-weight:800; padding:0 0 6px; font-size:.98rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+.tbl thead th{font-size:.8rem; color:var(--muted); font-weight:800; background:var(--panel2); position:sticky; top:0}
+.tbl td.hl,.tbl th.hl{font-weight:700}
+.tbl tr.hl td{background:var(--tint)}
+.tbl .note{font-size:.84rem; color:var(--muted); margin:6px 0 0}
+.tbl .src{font-size:.75rem; color:var(--faint); margin-top:4px}
+.tbl.narrow table{min-width:0}
+
+/* 흐름 */
+.flow{margin:14px 0}
+.flow .ttl{font-weight:800; font-size:.98rem; margin-bottom:8px}
+.flow ol{list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:6px; align-items:stretch}
+.flow li{flex:1 1 140px; margin:0; border:1px solid var(--line); border-radius:10px; padding:8px 12px; background:var(--bg); position:relative; min-width:0}
+.flow li .n{font-size:.72rem; font-weight:800; color:var(--muted)}
+.flow li b{display:block; line-height:1.4}
+.flow li span.b{display:block; font-size:.86rem; color:var(--muted); line-height:1.5; margin-top:2px}
+.flow li.navy{border-color:var(--accent-ui)}
+.flow li.hit{background:var(--tint); border-color:var(--accent-ui)}
+.flow li.warn{background:var(--warn-bg); border-color:var(--warn-line)}
+.flow .note{font-size:.84rem; color:var(--muted); margin:8px 0 0}
+@media (max-width:600px){.flow ol{flex-direction:column} .flow li{flex:none}
+  .flow li:not(:last-child)::after{content:"↓"; position:absolute; left:50%; bottom:-15px; transform:translateX(-50%); color:var(--accent); font-weight:800; font-size:.8rem; line-height:1; background:var(--bg); padding:0 4px; z-index:1}
+  .flow ol{gap:12px}}
+@media (min-width:601px){.flow li:not(:last-child)::after{content:"→"; position:absolute; right:-11px; top:50%; transform:translateY(-50%); color:var(--accent); font-weight:800; background:var(--bg); line-height:1; z-index:1; font-size:.85rem}}
+
+/* ---------- 용어 사전 ---------- */
+.gl-search{position:sticky; top:52px; z-index:5; background:var(--bg); padding:8px 0; max-width:68ch}
+.gl-search input{width:100%; font:inherit; color:var(--fg); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 14px}
+.gl-count{font-size:.8125rem; color:var(--muted); margin:0 0 8px}
+.gl-group{font-size:1.02rem; margin:22px 0 8px}
+.gl-terms{display:grid; gap:8px}
+@media (min-width:760px){.gl-terms{grid-template-columns:1fr 1fr}}
+.gl-term{border:1px solid var(--line); border-radius:10px; padding:10px 14px; background:var(--bg)}
+.gl-term h4{font-size:1rem; margin:0 0 4px; display:flex; flex-wrap:wrap; gap:6px; align-items:baseline}
+.gl-term h4 .en{font-size:.8rem; font-weight:600; color:var(--muted)}
+.gl-term dl{margin:0; display:grid; gap:3px; font-size:.93rem}
+.gl-term dl > div{display:grid; grid-template-columns:4.2em 1fr; gap:8px}
+.gl-term dt{font-size:.74rem; font-weight:800; color:var(--muted); padding-top:3px}
+.gl-term dd{margin:0; min-width:0}
+.gl-term mark{background:var(--tint); color:inherit; border-radius:3px}
+.gl-empty{color:var(--muted)}
+
+/* ---------- 문제 ---------- */
+.qz{margin:14px 0}
+.qz-head{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 10px}
+.qz-head .ttl{font-weight:800; font-size:1.05rem; margin-right:auto}
+.qz-score{display:flex; gap:10px; flex-wrap:wrap; font-size:.86rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.qz-score b{color:var(--fg)}
+.qz-score .okc b{color:var(--ok)} .qz-score .badc b{color:var(--bad)}
+.qz-ctrl{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 12px; position:sticky; top:52px; z-index:4; background:var(--bg); padding:6px 0}
+.qz-ctrl select{font:inherit; font-size:.84rem; color:var(--fg); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:4px 10px; max-width:100%}
+.qz-ctrl label{font-size:.84rem; display:inline-flex; gap:5px; align-items:center; cursor:pointer; padding:4px 10px; border:1px solid var(--line); border-radius:999px; background:var(--panel)}
+.qz-list{display:grid; gap:12px}
+.qi{border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; background:var(--bg)}
+.qi.ok{border-color:var(--ok)} .qi.bad{border-color:var(--bad)}
+.qi-h{display:flex; flex-wrap:wrap; gap:6px; align-items:baseline; margin-bottom:6px}
+.qi-h .no{font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums}
+.qi-h .tg{font-size:.72rem; font-weight:700; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:0 8px}
+.qi-h .tg.cov{color:var(--accent); border-color:var(--accent-ui)}
+.qi-h .st{margin-left:auto; font-size:.8rem; font-weight:800}
+.qi.ok .st{color:var(--ok)} .qi.bad .st{color:var(--bad)}
+.qi-q{font-weight:600; white-space:pre-line}
+.qi-q p{margin:0 0 6px}
+.qi-img{margin:8px 0; text-align:center}
+.qi-img img{border-radius:8px; border:1px solid var(--line); background:#fff; max-height:420px; width:auto}
+.qi-ops{list-style:none; padding:0; margin:10px 0 0; display:grid; gap:6px}
+.qi-ops li{margin:0}
+.qi-ops button{width:100%; text-align:left; display:grid; grid-template-columns:1.6em 1fr; gap:6px; align-items:start; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:8px 12px; cursor:pointer; line-height:1.55; font-size:.95rem}
+.qi-ops button:hover:not(:disabled){border-color:var(--accent-ui)}
+.qi-ops button .c{font-weight:800; color:var(--muted)}
+.qi-ops button:disabled{cursor:default}
+.qi-ops button.right{background:var(--ok-bg); border-color:var(--ok)}
+.qi-ops button.right .c{color:var(--ok)}
+.qi-ops button.wrong{background:var(--bad-bg); border-color:var(--bad)}
+.qi-ops button.wrong .c{color:var(--bad)}
+.qi-ox{display:flex; gap:8px; margin-top:10px}
+.qi-ox button{flex:0 0 auto; min-width:64px; font-size:1.1rem; font-weight:800; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:6px 16px; cursor:pointer}
+.qi-ox button.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.qi-ox button.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.qi-type{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; align-items:center}
+.qi-type input{flex:1 1 200px; min-width:0; font:inherit; color:var(--fg); background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:8px 12px}
+.qi-act{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; align-items:center}
+.qi-ans{margin-top:10px; padding:10px 14px; border-radius:10px; background:var(--say-bg); border:1px solid var(--line); font-size:.94rem}
+.qi-ans .a{font-weight:800; color:var(--accent)}
+.qi-ans .src{display:block; font-size:.76rem; color:var(--faint); margin-top:4px}
+.qi-ans p{margin:4px 0}
+.qi-ans ul,.qi-ans ol{margin:4px 0}
+.qi-note{font-size:.8rem; color:var(--muted)}
+.qz-more{display:flex; justify-content:center; margin-top:12px}
+.qz-empty{color:var(--muted); padding:12px 0}
+
+/* ---------- 암기 카드 ---------- */
+.fc-head{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 10px}
+.fc-head .ttl{font-weight:800; font-size:1.05rem; margin-right:auto}
+.fc-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px}
+.fc{perspective:900px; min-height:150px; cursor:pointer; position:relative}
+.fc .in{position:relative; width:100%; height:100%; min-height:150px; transition:transform .45s; transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; display:flex; flex-direction:column; justify-content:center; overflow:auto}
+.fc .front{background:var(--bg)}
+.fc .front b{font-size:1.06rem; line-height:1.45}
+.fc .front .hint{font-size:.74rem; color:var(--faint); margin-top:8px}
+.fc .back{background:var(--tint); transform:rotateY(180deg); font-size:.93rem; line-height:1.6; justify-content:flex-start}
+.fc .back .src{font-size:.72rem; color:var(--muted); margin-top:auto; padding-top:6px}
+.fc.known .front{border-color:var(--ok)}
+.fc.known .front::after{content:"외움 ✓"; position:absolute; top:8px; right:10px; font-size:.72rem; font-weight:800; color:var(--ok)}
+.fc .kbtn{position:absolute; bottom:8px; right:8px; z-index:2; font-size:.72rem; padding:2px 8px}
+
+/* ---------- 함정 ---------- */
+.trap-list{display:grid; gap:8px; margin:12px 0}
+.trap{border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.trap .w{display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center; padding:10px 14px; background:var(--warn-bg); cursor:pointer; width:100%; text-align:left; border:0; font-size:.95rem; line-height:1.55}
+.trap .w .x{font-weight:800; color:var(--warn)}
+.trap .w .tg{font-size:.76rem; font-weight:700; color:var(--muted); white-space:nowrap}
+.trap .r{display:none; padding:10px 14px; background:var(--bg); font-size:.95rem}
+.trap .r .o{font-weight:800; color:var(--ok); margin-right:6px}
+.trap.open .r{display:block}
+.trap.open .w .tg::after{content:" ▲"}
+.trap:not(.open) .w .tg::after{content:" ▼"}
+
+/* ---------- 계산기·그래프 위젯 ---------- */
+.wg{border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin:14px 0; background:var(--panel2)}
+.wg > .ttl{font-weight:800; font-size:1rem; margin:0 0 2px}
+.wg > .how{font-size:.86rem; color:var(--muted); margin:0 0 10px}
+.wg-row{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:8px 0}
+.wg-row label{font-size:.88rem; display:inline-flex; gap:6px; align-items:center}
+.wg input[type=number]{font:inherit; width:7.5em; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:5px 8px; font-variant-numeric:tabular-nums}
+.wg input[type=range]{accent-color:var(--accent-ui); width:min(260px,100%)}
+.wg .seg{display:flex; flex-wrap:wrap; gap:6px}
+.wg .out{font-variant-numeric:tabular-nums; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-top:8px}
+.wg .out .big{font-size:1.35rem; font-weight:800; color:var(--accent)}
+.wg svg{display:block; width:100%; height:auto; max-width:560px; margin:6px auto 0; overflow:visible}
+.wg svg text{font-family:var(--font-body); fill:var(--fg)}
+.wg .story{list-style:none; padding:0; margin:10px 0 0; display:grid; gap:6px}
+.wg .story li{margin:0; padding:6px 10px; border-radius:8px; background:var(--bg); border:1px solid var(--line); opacity:.35; transition:opacity .3s, border-color .3s; font-size:.93rem}
+.wg .story li.on{opacity:1; border-color:var(--accent-ui)}
+.wg .story li .n{font-weight:800; color:var(--accent); margin-right:6px}
+.arrowtbl td.up{color:var(--bad); font-weight:800} .arrowtbl td.dn{color:var(--accent); font-weight:800} .arrowtbl td.eq{color:var(--muted)}
+
+/* ---------- viz.js(연표·지도·인물) 부품은 늘 밝은 바탕에서 ---------- */
+.viz-block{background:#fff; color:#1d2330; border-radius:var(--radius); padding:8px; margin:12px 0; overflow-x:auto}
+.viz-ts-toggle{display:none!important}
+
+/* ---------- 학습노트 목록 ---------- */
+.notes{list-style:none; padding:0; margin:10px 0; display:grid; gap:0}
+.notes li{display:grid; grid-template-columns:3.4em 1fr auto; gap:10px; align-items:baseline; padding:8px 0; border-top:1px dashed var(--line); margin:0; font-size:.94rem}
+.notes li:first-child{border-top:0}
+.notes .d{font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums}
+.notes .l{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end}
+.notes .l a{font-size:.76rem; text-decoration:none; padding:1px 8px; border:1px solid var(--line); border-radius:6px; color:var(--muted); white-space:nowrap}
+.notes .l a:hover{border-color:var(--accent-ui); color:var(--accent)}
+@media (max-width:520px){.notes li{grid-template-columns:3em 1fr} .notes .l{grid-column:2; justify-content:flex-start}}
+
+/* 다 읽음 */
+.done-row{display:flex; justify-content:flex-end; margin-top:20px}
+.done-btn[aria-pressed="true"]{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+
+footer.hb-foot{padding-block:28px 56px; color:var(--muted); font-size:.86rem; border-top:1px solid var(--line)}
+footer.hb-foot p{max-width:none}
+.totop{position:fixed; right:max(14px,env(safe-area-inset-right,0px)); bottom:max(14px,env(safe-area-inset-bottom,0px)); z-index:30; width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--fg); font-size:1.1rem; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,.12); opacity:0; pointer-events:none; transition:opacity .2s}
+.totop.show{opacity:1; pointer-events:auto}
+
+@media print{
+  .hb-nav,.totop,.qz-ctrl,.done-row,.hb-btn{display:none!important}
+  body{font-size:10.5pt}
+  details.fold > .in{display:block!important}
+  section.hb-sec{break-before:auto}
+  .fc .in{transform:none!important} .fc .back{position:relative; transform:none} .fc .face{position:relative}
+}
+
+</style>
+<style>:root{--accent:#1F5BBF;--accent-ui:#2F6FD6;--tint:#E6EEFB;--accent-d:#8DB4FF;--accent-ui-d:#5B8FF0;--tint-d:#1B2A44}</style>
+<style>
+/* jeongribon.css — 이 레포에서만 덧붙이는 모양.
+   hanbook.css·hanbook.js는 원본 그대로 두고(나중에 원본과 맞춰 갈아 끼움), 레포에서 바꾸고 싶은 건 여기에만 쓴다.
+   build.py가 hanbook.css 다음, 각 정리본의 extra.css 앞에 넣는다. */
+
+/* 맨 위 한 줄: 'AI가 만든 정리예요…' (page.html 메타 "notice": false 면 안 나옴) */
+.jb-notice{background:var(--warn-bg); color:var(--warn); border-bottom:1px solid var(--warn-line); font-size:.8125rem; font-weight:700; line-height:1.5; padding-block:7px; text-align:center}
+.jb-notice .wrap{max-width:1040px}
+.jb-notice .wrap::before{content:"!"; display:inline-grid; place-items:center; width:1.35em; height:1.35em; margin-right:6px; border-radius:50%; background:var(--warn); color:var(--bg); font-size:.78em; font-weight:900; vertical-align:1px}
+
+/* 예시 시험 상자처럼 날짜 대신 글자를 넣을 때 */
+.exam .dd:not([data-dday]){font-size:1.15rem}
+
+@media print{
+  .jb-notice{background:none; color:#000; border:1px solid #999; border-radius:6px; margin:0 0 8px}
+}
+
+</style>
+<style>
+/* 수요와 공급 예시 — 그래프 위젯 모양 (extra.js와 짝)
+   색은 hanbook.css 변수만 쓴다 → 어둡게 모드에서도 저절로 맞음. 수요 = 강조색, 공급 = 주황(경고색). */
+.sd{max-width:520px}
+.sd .grid{stroke:var(--line); stroke-width:1}
+.sd .axis{stroke:var(--muted); stroke-width:1.5}
+.sd .tick{font-size:10px; fill:var(--muted)}
+.sd .axl{font-size:10.5px; font-weight:700; fill:var(--muted)}
+.sd .d{stroke:var(--accent-ui); stroke-width:3; fill:none}
+.sd .s{stroke:var(--warn); stroke-width:3; fill:none}
+.sd .old{opacity:.35; stroke-dasharray:6 5}
+.sd .lab{font-size:14px; font-weight:800; stroke:none}
+.sd .lab.d{fill:var(--accent)}
+.sd .lab.s{fill:var(--warn)}
+.sd .guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:3 3}
+.sd .guide.old{opacity:.5}
+.sd .pt{fill:var(--fg); stroke:var(--bg); stroke-width:2}
+.sd .pt.old{fill:var(--faint)}
+.sd .pt.d{fill:var(--accent-ui)}
+.sd .pt.s{fill:var(--warn)}
+.sd .pname{font-size:12px; font-weight:800}
+.sd .pname.old{fill:var(--faint)}
+.sd .pline{stroke:var(--fg); stroke-width:1.5; stroke-dasharray:2 3}
+.sd .gap{opacity:.28}
+.sd .gap.short{fill:var(--bad)}
+.sd .gap.surplus{fill:var(--accent-ui)}
+
+.wg .sd-range{display:block; margin:10px 0 4px; max-width:520px}
+.wg .sd-range .top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 10px; font-size:.92rem}
+.wg .sd-range output{color:var(--muted); font-variant-numeric:tabular-nums}
+.wg .sd-range input[type=range]{width:100%; margin:6px 0 0}
+.wg[data-wg="sd"] .seg{margin:4px 0 2px}
+.wg[data-wg="sd"] .seg .hb-btn{white-space:normal; text-align:left}
+.wg[data-wg="sd"] .out .big{font-size:1.2rem}
+.wg[data-wg="sd"] .out .up{color:var(--bad); font-weight:800}
+.wg[data-wg="sd"] .out .dn{color:var(--accent); font-weight:800}
+.wg[data-wg="sd"] .out .same{color:var(--muted); font-size:.85rem}
+.wg[data-wg="sd"] .out .why{margin:6px 0 0; font-size:.93rem}
+.wg[data-wg="sd"] .out .pair{display:flex; flex-wrap:wrap; gap:4px 16px}
+.wg[data-wg="sd"] .out .key{display:inline-block; width:.8em; height:.8em; border-radius:50%; margin-right:6px; vertical-align:-1px}
+.wg[data-wg="sd"] .out .key.d{background:var(--accent-ui)}
+.wg[data-wg="sd"] .out .key.s{background:var(--warn)}
+.wg[data-wg="sd"] .out b.short{color:var(--bad)}
+.wg[data-wg="sd"] .out b.surplus{color:var(--accent)}
+.wg[data-wg="sd"] .out b.ok{color:var(--ok)}
+.wg .legend{display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.84rem; color:var(--muted); margin:4px 0 0}
+.wg .legend i{display:inline-block; width:18px; height:3px; border-radius:2px; vertical-align:4px; margin-right:6px}
+.wg .legend .d{background:var(--accent-ui)}
+.wg .legend .s{background:var(--warn)}
+
+</style>
+</head>
+<body data-book="수요와 공급 — 움직이는 정리본 (예시)">
+<div class="jb-notice" role="note"><div class="wrap">AI가 만든 정리예요. 시험 전에 원자료와 꼭 맞춰 보세요.</div></div>
+<nav class="hb-nav" aria-label="목차"><div class="hb-bar"><i></i></div><div class="wrap"><a class="home" href="#top">수요·공급</a><span class="links-slot" style="display:contents"></span><span class="tools"><button class="hb-btn" id="hb-ts" type="button" aria-pressed="true" title="근거(쪽·녹음 시각) 표시 켜고 끄기">근거</button><button class="hb-btn" id="hb-theme" type="button">어둡게</button></span></div></nav>
+<main id="top">
+
+<header class="hb-top"><div class="wrap">
+  <p class="eyebrow">예시 · 경제 기초 · 움직이는 정리본</p>
+  <h1>수요와 공급, 이거 하나로 끝내기</h1>
+  <p class="lede">노트 한 장을 <b>쉬운 말</b>로 풀고, 그래프는 <b>직접 밀어 보면서</b> 이해하게 만들었어. 파란 칩(<span class="chip">이런 칩</span>)은 답안에 써야 하는 진짜 용어, 「시험장 답」 상자는 답안에 옮겨 적을 문장이야. 회색 작은 글씨(<span class="ts">노트 10줄</span>)는 그 말이 노트 몇째 줄에서 왔는지 알려 주는 근거고, 위 '근거' 버튼을 누르면 감출 수 있어.</p>
+  <div class="exam">
+    <span class="dd">예시</span>
+    <span class="when">가상의 쪽지시험 · 선다형 + OX + 단답</span>
+    <span class="fmt">진짜 정리본에선 이 칸에 시험 날짜(D-day)·형식·범위와 그 근거가 들어가.</span>
+  </div>
+  <div class="progress" data-progress><span class="lbl"></span><span class="track"><i></i></span></div>
+  <ol class="order">
+    <li class="key"><a href="#basics">기초</a> — 처음이면 여기부터. 시장·가격·'다른 조건이 같다면'.</li>
+    <li><a href="#demand">수요</a>와 <a href="#supply">공급</a> — 곡선 위에서 움직이는 것과 곡선이 통째로 옮겨 가는 것을 구별해.</li>
+    <li class="key"><a href="#eq">균형</a> — 그래프 두 개를 직접 움직여 봐. 여기가 핵심이야.</li>
+    <li><a href="#traps">함정</a> → <a href="#quiz">문제</a> → <a href="#flash">암기</a> — 틀린 것만 다시 풀 수 있어.</li>
+  </ol>
+</div></header>
+
+<section class="hb-sec" id="start" data-nav="먼저"><div class="wrap">
+  <span class="part">0부</span>
+  <h2>먼저 읽을 것</h2>
+  <p class="sub">이 정리본을 어떤 순서로 쓰면 되는지, 오늘 배울 이야기가 어떻게 이어지는지.</p>
+
+  <div class="chunk">
+    <h3>이야기 흐름 한눈에</h3>
+    <p>수요와 공급은 결국 <b>"가격이 어떻게 정해지고, 무엇이 바뀌면 가격이 움직이나"</b>를 설명하는 이야기야. 다섯 칸만 따라가면 돼.</p>
+    <script type="application/json" data-hb="flow">{"title": "오늘의 흐름", "steps": [
+      {"title": "시장", "body": "사려는 사람 + 팔려는 사람"},
+      {"title": "수요", "body": "비싸면 덜 산다"},
+      {"title": "공급", "body": "비싸면 더 판다"},
+      {"title": "균형", "body": "두 곡선이 만나는 점", "tone": "hit"},
+      {"title": "변화", "body": "곡선이 옮겨 가면 균형도 옮겨 간다", "tone": "navy"}
+    ], "note": "근거 노트 3~39줄"}</script>
+  </div>
+
+  <div class="chunk">
+    <h3>이렇게 쓰면 돼</h3>
+    <ul>
+      <li>각 부 끝의 <b>'이 부분 다 읽었어요'</b>를 누르면 위 목차에 ✓가 붙고 진도가 올라가. 기록은 이 기기 브라우저에만 남아.</li>
+      <li>위 <b>'어둡게'</b> 버튼으로 밤에 보기 편하게 바꿀 수 있어.</li>
+      <li>그래프가 있는 칸은 <b>슬라이더를 밀거나 버튼을 눌러</b> 봐. 숫자와 그림이 같이 바뀌어.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="hb-sec" id="basics" data-nav="기초"><div class="wrap">
+  <span class="part">1부 · 기초 입문</span>
+  <h2>처음이면 여기부터</h2>
+  <p class="sub">경제 용어를 하나도 몰라도 괜찮아. 이 부분은 뒤에서 계속 쓰는 말 세 개만 풀어.</p>
+
+  <div class="chunk">
+    <p class="q1">가격은 도대체 누가 정하는 걸까?</p>
+    <p>가게 주인이 마음대로 정하는 것 같지만, 사실은 <b>사려는 사람</b>과 <b>팔려는 사람</b>이 만나서 정해져. 이 둘이 만나는 곳을 <span class="chip">시장</span>이라고 불러. <span class="ts">노트 4줄</span></p>
+    <p>시장이 꼭 건물일 필요는 없어. 사고파는 사람들이 만나기만 하면 다 시장이야. <span class="ts">노트 4줄</span> 그리고 가격은 그 시장에서 <b>사려는 마음과 팔려는 마음이 부딪혀서</b> 정해져. <span class="ts">노트 5줄</span></p>
+  </div>
+
+  <div class="chunk">
+    <h3>뒤에서 계속 쓰는 말 세 개</h3>
+    <div class="cards">
+      <div class="card"><h4><span class="chip">다른 조건이 같다면</span> <span class="ts">노트 6줄</span></h4><dl>
+        <div><dt>뜻</dt><dd>한 번에 <b>하나만</b> 바꿔 보자는 약속. 라틴어로 <i>세테리스 파리부스</i>.</dd></div>
+        <div><dt>왜</dt><dd>여러 개가 동시에 바뀌면 무엇 때문에 결과가 달라졌는지 알 수 없잖아.</dd></div>
+        <div><dt>시험에서</dt><dd>문제 첫머리 "다른 조건이 일정할 때"가 바로 이 말이야.</dd></div>
+      </dl></div>
+    </div>
+    <div class="cards two">
+      <div class="card"><h4><span class="chip">수요량</span> <span class="ts">노트 9줄</span></h4><dl>
+        <div><dt>뜻</dt><dd>정해진 가격에서 사람들이 <b>사려고 하는</b> 양.</dd></div>
+        <div><dt>예</dt><dd>떡볶이 4천 원이면 하루에 60그릇을 사려고 해.</dd></div>
+      </dl></div>
+      <div class="card"><h4><span class="chip">공급량</span> <span class="ts">노트 20줄</span></h4><dl>
+        <div><dt>뜻</dt><dd>정해진 가격에서 가게들이 <b>팔려고 하는</b> 양.</dd></div>
+        <div><dt>예</dt><dd>떡볶이 4천 원이면 가게들이 60그릇을 만들어 팔려고 해.</dd></div>
+      </dl></div>
+    </div>
+    <div class="ex"><span class="lab">예</span><p>이 정리본의 숫자 예는 전부 <b>분식집 떡볶이 시장</b>이야. 가격 단위는 천 원, 양 단위는 그릇. <span class="ts">노트 41줄</span></p></div>
+  </div>
+</div></section>
+
+<section class="hb-sec" id="demand" data-nav="수요"><div class="wrap">
+  <span class="part">2부</span>
+  <h2>수요 — 사려는 쪽 이야기</h2>
+  <p class="sub">비싸면 덜 산다. 여기까진 쉬워. 진짜 시험 포인트는 '곡선 위에서 움직이는 것'과 '곡선이 통째로 옮겨 가는 것'을 구별하는 거야.</p>
+
+  <div class="chunk">
+    <p class="q1">떡볶이 값이 오르면 사람들은 덜 살까?</p>
+    <p>응. 다른 조건이 같다면 값이 오르면 덜 사고, 내리면 더 사. 이걸 <span class="chip">수요법칙</span>이라고 해. <span class="ts">노트 10줄</span></p>
+    <p>가격(세로)과 수요량(가로)의 관계를 선으로 그리면 <span class="chip">수요곡선</span>이 되는데, 비쌀수록 덜 사니까 <b>오른쪽 아래로 내려가는</b> 모양이야. <span class="ts">노트 11줄</span></p>
+  </div>
+
+  <div class="chunk">
+    <h3>제일 많이 틀리는 구별: '수요량'이냐 '수요'냐</h3>
+    <script type="application/json" data-hb="compare">{"title": "무엇이 바뀌었나에 따라 이름이 달라", "headers": ["무엇이 바뀌었나", "그래프에서", "부르는 이름"], "highlightCol": 2, "narrow": true, "rows": [
+      ["그 상품 <b>자기 가격</b>", "곡선은 그대로, 곡선 위에서 점이 움직임", "<span class=\"chip\">수요량의 변화</span>"],
+      ["가격 <b>말고 다른 것</b>", "곡선 자체가 옆으로 옮겨 감", "<span class=\"chip\">수요의 변화</span>"]
+    ], "source": {"ref": "노트 12~13줄"}}</script>
+    <p>'가격 말고 다른 것'은 이런 것들이야. 이게 바뀌면 곡선이 통째로 오른쪽(수요 증가)이나 왼쪽(수요 감소)으로 가. <span class="ts">노트 17줄</span></p>
+    <script type="application/json" data-hb="compare">{"title": "수요곡선을 옮기는 것", "narrow": true, "headers": ["무엇", "이렇게 되면", "수요는"], "rows": [
+      ["소득 (정상재)", "소득이 늘면", "늘어 → 오른쪽"],
+      ["소득 (열등재)", "소득이 늘면", "줄어 → 왼쪽"],
+      ["대체재 가격", "대신 쓰는 물건이 비싸지면", "늘어 → 오른쪽"],
+      ["보완재 가격", "같이 쓰는 물건이 비싸지면", "줄어 → 왼쪽"],
+      ["기호·예상·구매자 수", "유행, 앞으로 값이 오를 거란 예상, 사는 사람 수", "바뀐 쪽으로"]
+    ], "source": {"ref": "노트 14~16줄"}}</script>
+    <div class="say"><span class="lab">시험장 답</span><p>그 상품의 가격이 변하면 수요곡선 위에서 이동하는 <b>수요량의 변화</b>가 일어나고, 가격 이외의 요인(소득, 관련 상품의 가격, 기호, 미래 가격에 대한 예상, 구매자 수)이 변하면 수요곡선 자체가 이동하는 <b>수요의 변화</b>가 일어난다. <span class="ts">노트 12~16줄</span></p></div>
+    <div class="warn"><span class="lab">함정</span><p>"가격이 올라서 <b>수요</b>가 줄었다"는 틀린 말이야. 가격 때문에 줄어든 건 수요<b>량</b>이야. <span class="ts">노트 49줄</span></p></div>
+  </div>
+</div></section>
+
+<section class="hb-sec" id="supply" data-nav="공급"><div class="wrap">
+  <span class="part">3부</span>
+  <h2>공급 — 파는 쪽 이야기</h2>
+  <p class="sub">수요를 거울에 비춘 모양이야. 구별하는 방법도 똑같아.</p>
+
+  <div class="chunk">
+    <p class="q1">떡볶이를 비싸게 팔 수 있으면 가게는 어떻게 할까?</p>
+    <p>더 많이 만들어서 팔려고 해. 다른 조건이 같다면 값이 오르면 <span class="chip">공급량</span>이 늘고, 내리면 줄어. 이게 <span class="chip">공급법칙</span>이야. <span class="ts">노트 21줄</span> 그래서 <span class="chip">공급곡선</span>은 <b>오른쪽 위로 올라가는</b> 모양이야. <span class="ts">노트 22줄</span></p>
+    <p>가격 말고 다른 것이 바뀌면 공급곡선이 통째로 옮겨 가. 이건 <span class="chip">공급의 변화</span>. <span class="ts">노트 23줄</span></p>
+    <script type="application/json" data-hb="compare">{"title": "공급곡선을 옮기는 것", "narrow": true, "headers": ["무엇", "예", "공급은"], "rows": [
+      ["원자재 값(생산 비용)", "떡·고추장 값이 오름", "줄어 → 왼쪽"],
+      ["생산 기술", "더 빨리 만드는 기계를 들여옴", "늘어 → 오른쪽"],
+      ["미래 가격 예상 · 판매자 수", "앞으로 값이 오를 거란 예상, 가게 수", "바뀐 쪽으로"]
+    ], "source": {"ref": "노트 24~25줄"}}</script>
+    <div class="say"><span class="lab">시험장 답</span><p>원자재 가격이 오르면 공급이 감소하여 공급곡선이 왼쪽으로 이동하고, 생산 기술이 발전하면 공급이 증가하여 공급곡선이 오른쪽으로 이동한다. <span class="ts">노트 25줄</span></p></div>
+    <div class="warn"><span class="lab">함정</span><p>수요가 늘어서 가격이 오르면, 가게는 <b>공급량</b>을 늘리는 거지 공급(곡선)이 늘어나는 게 아니야. <span class="ts">노트 50줄</span></p></div>
+  </div>
+</div></section>
+
+<section class="hb-sec" id="eq" data-nav="균형"><div class="wrap">
+  <span class="part">4부 · 핵심</span>
+  <h2>균형 — 두 곡선이 만나는 곳</h2>
+  <p class="sub">가격이 어디서 멈추는지, 무엇이 바뀌면 어디로 옮겨 가는지. 그래프 두 개를 직접 움직여 보면 외울 게 거의 없어.</p>
+
+  <div class="chunk">
+    <p class="q1">가격은 왜 하필 그 자리에서 멈출까?</p>
+    <p>사려는 양과 팔려는 양이 <b>딱 같아지는 점</b>을 <span class="chip">균형</span>이라고 해. 그때 가격이 <span class="chip">균형가격</span>, 거래되는 양이 <span class="chip">균형거래량</span>이야. <span class="ts">노트 28줄</span></p>
+    <p>균형보다 비싸면 안 팔리고 남아(<span class="chip">초과공급</span>) → 가게가 값을 내려. <span class="ts">노트 29줄</span> 균형보다 싸면 사려는 사람이 줄을 서(<span class="chip">초과수요</span>) → 값이 올라가. <span class="ts">노트 30줄</span> 그래서 가격은 <b>스스로 균형 쪽으로</b> 움직여. <span class="ts">노트 31줄</span></p>
+
+    <div class="wg" data-wg="sd" data-mode="price">
+      <div class="ttl">움직여 보기 ① 가격을 직접 정해 봐</div>
+      <p class="how">슬라이더로 떡볶이 값을 바꾸면 사려는 양(파랑)과 팔려는 양(주황)이 얼마나 벌어지는지 보여. 빨간 띠 = 모자람, 파란 띠 = 남음. <span class="ts">노트 29~30줄 · 42~46줄</span></p>
+      <p class="legend"><span><i class="d"></i>수요 D</span><span><i class="s"></i>공급 S</span></p>
+    </div>
+  </div>
+
+  <div class="chunk">
+    <h3>숫자로 확인하기</h3>
+    <div class="formulas">
+      <div class="formula"><span class="nm">수요</span><span class="f">Q<sub>d</sub> = 100 − 10P</span><p>값이 천 원 오를 때마다 10그릇 덜 사. <span class="ts">노트 42줄</span></p></div>
+      <div class="formula"><span class="nm">공급</span><span class="f">Q<sub>s</sub> = −20 + 20P</span><p>값이 천 원 오를 때마다 20그릇 더 팔려고 해. <span class="ts">노트 43줄</span></p></div>
+      <div class="formula"><span class="nm">균형</span><span class="f">P = 4, Q = 60</span><p>두 식을 같게 놓아: 100 − 10P = −20 + 20P → 30P = 120. <span class="ts">노트 44줄</span></p></div>
+    </div>
+    <details class="fold"><summary>가격이 3이면? 5면? <span class="dim">손으로 계산</span></summary><div class="in">
+      <p>P = 3 → Q<sub>d</sub> = 70, Q<sub>s</sub> = 40 → <b>30그릇 모자람</b>(초과수요). <span class="ts">노트 45줄</span></p>
+      <p>P = 5 → Q<sub>d</sub> = 50, Q<sub>s</sub> = 80 → <b>30그릇 남음</b>(초과공급). <span class="ts">노트 46줄</span></p>
+    </div></details>
+  </div>
+
+  <div class="chunk">
+    <h3>무엇이 바뀌면 균형도 옮겨 가</h3>
+    <p>문제에 "○○가 일어났다. 가격과 거래량은?"이 나오면 이 3단계로 풀어. <span class="ts">노트 34~36줄</span></p>
+    <script type="application/json" data-hb="flow">{"steps": [
+      {"num": "1단계", "title": "누가 움직이나", "body": "수요? 공급? 둘 다?"},
+      {"num": "2단계", "title": "어느 쪽으로", "body": "오른쪽(증가)? 왼쪽(감소)?"},
+      {"num": "3단계", "title": "비교", "body": "새 균형 vs 옛 균형", "tone": "hit"}
+    ]}</script>
+
+    <div class="wg" data-wg="sd" data-mode="shift">
+      <div class="ttl">움직여 보기 ② 곡선을 옮겨 봐</div>
+      <p class="how">슬라이더로 수요·공급 곡선을 옆으로 밀거나, 아래 상황 버튼을 눌러 봐. 흐린 점선이 처음 곡선, 진한 선이 옮겨 간 곡선이야. <span class="ts">노트 17·25·37~39줄</span></p>
+      <p class="legend"><span><i class="d"></i>수요 D</span><span><i class="s"></i>공급 S</span></p>
+    </div>
+
+    <script type="application/json" data-hb="compare">{"title": "네 가지 경우 (그래프로 하나씩 확인해 봐)", "headers": ["무엇이", "가격", "거래량"], "narrow": true, "rows": [
+      ["수요 증가", "오름 ▲", "늘어남 ▲"],
+      ["수요 감소", "내림 ▼", "줄어듦 ▼"],
+      ["공급 증가", "내림 ▼", "늘어남 ▲"],
+      ["공급 감소", "오름 ▲", "줄어듦 ▼"]
+    ], "source": {"ref": "노트 37~38줄"}}</script>
+    <div class="say"><span class="lab">시험장 답</span><p>수요와 공급이 동시에 증가하면 균형거래량은 증가하지만, 균형가격은 두 곡선이 이동한 크기에 따라 오를 수도 내릴 수도 있어 알 수 없다. <span class="ts">노트 39줄</span></p></div>
+  </div>
+</div></section>
+
+<section class="hb-sec" id="traps" data-nav="함정"><div class="wrap">
+  <span class="part">5부</span>
+  <h2>헷갈리는 것 4개</h2>
+  <p class="sub">빨간 줄이 틀린 생각이야. 눌러서 바른 답을 확인해.</p>
+  <script type="application/json" data-hb="traps">{"rows": [
+    ["가격이 올라서 수요가 줄었다", "가격 때문에 줄어든 건 <b>수요량</b>이야. 곡선은 그대로고 곡선 위에서 움직인 것.", "노트 49줄", "수요"],
+    ["수요가 늘어 가격이 오르면 공급도 늘어난다", "가게가 늘리는 건 <b>공급량</b>이야. 공급곡선은 그대로.", "노트 50줄", "공급"],
+    ["가격이 균형보다 낮으면 물건이 남는다", "싸면 사려는 사람이 더 많아서 <b>모자라</b>(초과수요). 남는 건 비쌀 때.", "노트 29~30줄", "균형"],
+    ["수요·공급이 둘 다 늘면 가격도 오른다", "거래량만 확실히 늘어. 가격은 어느 쪽이 더 많이 움직였느냐에 따라 달라서 <b>알 수 없어</b>.", "노트 39줄", "균형"]
+  ]}</script>
+</div></section>
+
+<section class="hb-sec" id="dict" data-nav="사전"><div class="wrap">
+  <span class="part">6부</span>
+  <h2>용어 사전</h2>
+  <p class="sub">막히는 낱말은 검색창에 쳐 봐. 낱말마다 쉬운 풀이, 정확한 뜻, 시험에서 쓰이는 곳 순서로 적었어.</p>
+  <script type="application/json" data-hb="glossary">{"placeholder": "용어 찾기 (예: 균형, 대체재, 초과)", "groups": [{"name": "기초", "terms": [{"t": "시장", "en": "market", "easy": "사려는 사람과 팔려는 사람이 만나는 곳. 꼭 건물이 아니어도 돼.", "real": "어떤 상품의 구매자와 판매자가 만나 거래하는 곳(장소일 필요는 없음).", "exam": "모든 문제의 무대. '어느 시장 이야기인가'부터 정해.", "src": "노트 4줄"}, {"t": "다른 조건이 같다면", "en": "ceteris paribus (세테리스 파리부스)", "easy": "한 번에 하나만 바꿔 보자는 약속.", "real": "분석할 때 관심 있는 것 하나만 변하고 나머지는 그대로라고 가정하는 것.", "exam": "문제 첫머리 '다른 조건이 일정할 때'가 이 말이야.", "src": "노트 6줄", "alias": ["세테리스 파리부스"]}]}, {"name": "수요", "terms": [{"t": "수요량", "en": "quantity demanded", "easy": "그 가격이면 사람들이 사려는 양.", "real": "정해진 가격에서 구매자들이 사려고 하는 양.", "src": "노트 9줄"}, {"t": "수요법칙", "en": "law of demand", "easy": "비싸지면 덜 사고, 싸지면 더 산다.", "real": "다른 조건이 같을 때 가격이 오르면 수요량이 줄고, 가격이 내리면 수요량이 는다.", "exam": "수요곡선이 오른쪽 아래로 내려가는 이유.", "src": "노트 10~11줄"}, {"t": "수요의 변화", "en": "change in demand", "easy": "가격 말고 다른 이유로 곡선이 통째로 옆으로 가는 것.", "real": "소득·관련 상품 가격·기호·예상·구매자 수가 바뀌어 수요곡선 자체가 이동하는 것.", "exam": "'수요량의 변화'와 구별하는 문제가 단골.", "src": "노트 13~17줄"}, {"t": "정상재 · 열등재", "en": "normal good · inferior good", "easy": "돈을 더 벌면 더 사는 물건(정상재), 오히려 덜 사는 물건(열등재).", "real": "소득이 늘 때 수요가 늘면 정상재, 줄면 열등재.", "src": "노트 14줄", "alias": ["정상재", "열등재"]}, {"t": "대체재 · 보완재", "en": "substitutes · complements", "easy": "대신 쓰는 물건(대체재), 같이 쓰는 물건(보완재).", "real": "대체재 가격이 오르면 이 상품 수요가 늘고, 보완재 가격이 오르면 이 상품 수요가 준다.", "src": "노트 15줄", "alias": ["대체재", "보완재"]}]}, {"name": "공급", "terms": [{"t": "공급량", "en": "quantity supplied", "easy": "그 가격이면 가게들이 팔려는 양.", "real": "정해진 가격에서 판매자가 팔려고 하는 양.", "src": "노트 20줄"}, {"t": "공급법칙", "en": "law of supply", "easy": "비싸게 팔 수 있으면 더 많이 내놓는다.", "real": "다른 조건이 같을 때 가격이 오르면 공급량이 늘고, 가격이 내리면 공급량이 준다.", "exam": "공급곡선이 오른쪽 위로 올라가는 이유.", "src": "노트 21~22줄"}, {"t": "공급의 변화", "en": "change in supply", "easy": "가격 말고 다른 이유(재료값, 기술 등)로 공급곡선이 옆으로 가는 것.", "real": "원자재 값·생산 기술·예상·판매자 수가 바뀌어 공급곡선 자체가 이동하는 것.", "src": "노트 23~25줄"}]}, {"name": "균형", "terms": [{"t": "균형", "en": "equilibrium", "easy": "사려는 양과 팔려는 양이 딱 맞는 점.", "real": "수요량과 공급량이 같아지는 점. 그때의 가격이 균형가격, 거래량이 균형거래량.", "ex": "떡볶이 예: 4천 원에 60그릇.", "src": "노트 28·44줄", "alias": ["균형가격", "균형거래량"]}, {"t": "초과공급", "en": "surplus", "easy": "너무 비싸서 안 팔리고 남는 양.", "real": "가격이 균형보다 높아 공급량이 수요량보다 많은 상태. 가격이 내려간다.", "ex": "가격 5천 원 → 30그릇 남음.", "src": "노트 29·46줄"}, {"t": "초과수요", "en": "shortage", "easy": "너무 싸서 사려는 사람이 줄 서는 상태.", "real": "가격이 균형보다 낮아 수요량이 공급량보다 많은 상태. 가격이 올라간다.", "ex": "가격 3천 원 → 30그릇 모자람.", "src": "노트 30·45줄"}]}]}</script>
+</div></section>
+
+<section class="hb-sec" id="quiz" data-nav="문제"><div class="wrap">
+  <span class="part">7부</span>
+  <h2>문제로 확인하기</h2>
+  <p class="sub">틀린 문제는 '틀린 것만'을 켜고 다시 풀어. 기록은 이 기기에만 남아.</p>
+  <script type="application/json" data-hb="quiz">{"id": "sd-check", "title": "확인 문제 10개", "intro": "선다형·OX는 누르면 바로 채점돼. 단답은 먼저 소리 내 답해 보고 '답 보기'를 눌러 스스로 채점해.", "tagFilter": true, "tagLabel": "부분", "items": [{"type": "mc", "tag": "수요", "q": "다른 조건이 같을 때 떡볶이 값이 오르면 떡볶이 시장에서 일어나는 일은?", "options": ["수요곡선이 왼쪽으로 옮겨 간다", "수요곡선 위에서 점이 움직여 수요량이 줄어든다", "공급곡선이 오른쪽으로 옮겨 간다", "수요가 늘어난다"], "answer": 2, "explain": "그 상품 <b>자기 가격<\/b>이 바뀌면 곡선은 그대로고 곡선 위에서 점만 움직여. 이걸 <span class=\"chip\">수요량의 변화<\/span>라고 불러.", "src": "노트 10·12줄"}, {"type": "mc", "tag": "공급", "q": "밀가루 값이 크게 올랐다. 밀가루로 만드는 붕어빵 시장에서 일어날 일로 알맞은 것은?", "options": ["공급 감소 → 가격 오름, 거래량 줄어듦", "공급 증가 → 가격 내림, 거래량 늘어남", "수요 감소 → 가격 내림, 거래량 줄어듦", "아무 변화 없음"], "answer": 1, "explain": "밀가루는 붕어빵의 <span class=\"chip\">원자재<\/span>야. 원자재 값이 오르면 공급이 줄어(곡선 왼쪽) → 가격 오름, 거래량 줄어듦.", "src": "노트 25·38줄"}, {"type": "mc", "tag": "수요", "q": "다음 중 떡볶이(정상재라고 하자)의 <b>수요곡선 자체<\/b>를 오른쪽으로 옮기는 것은?", "options": ["떡볶이 값이 내렸다", "사람들 소득이 늘었다", "떡볶이 만드는 기계가 좋아졌다", "고추장 값이 내렸다"], "answer": 2, "explain": "① 자기 가격 → 수요량의 변화. ③·④는 만드는 쪽(공급) 이야기야. ② 정상재는 소득이 늘면 수요가 늘어 곡선이 오른쪽으로 가.", "src": "노트 14·17·24줄"}, {"type": "mc", "tag": "균형", "q": "Qd = 100 − 10P, Qs = −20 + 20P일 때 균형가격 P는? (P 단위: 천 원)", "options": ["3", "4", "5", "6"], "answer": 2, "explain": "두 식을 같게 놓으면 100 − 10P = −20 + 20P → 30P = 120 → <b>P = 4<\/b>. 이때 Q = 60.", "src": "노트 42~44줄"}, {"type": "ox", "tag": "균형", "q": "가격이 균형가격보다 낮으면 초과공급이 생긴다.", "answer": "X", "explain": "낮으면 사려는 양이 더 많아서 <span class=\"chip\">초과수요<\/span>(모자람)가 생겨. 초과공급은 가격이 균형보다 <b>높을<\/b> 때야.", "src": "노트 29~30줄"}, {"type": "ox", "tag": "수요", "q": "대체재 가격이 오르면 이 상품의 수요가 늘어난다.", "answer": "O", "explain": "대신 쓸 수 있는 물건이 비싸지면 이쪽을 더 찾게 돼서 수요가 늘어.", "src": "노트 15줄"}, {"type": "ox", "tag": "공급", "q": "'공급량의 변화'와 '공급의 변화'는 같은 말이다.", "answer": "X", "explain": "자기 가격 때문에 곡선 위에서 움직이면 공급량의 변화, 가격 말고 다른 것 때문에 곡선이 통째로 옮겨 가면 공급의 변화.", "src": "노트 21·23줄"}, {"type": "type", "tag": "균형", "q": "가격이 균형보다 높아서 팔려는 양이 사려는 양보다 많을 때, 남는 양을 뭐라고 부를까?", "answer": "초과공급", "accept": ["공급초과"], "explain": "팔려는 양 > 사려는 양 → 남음 → 가격이 내려가.", "src": "노트 29줄"}, {"type": "short", "tag": "균형", "q": "가격이 3(3천 원)일 때 떡볶이 시장에서는 무슨 일이 생길까? 숫자로 답해 봐.", "answer": "사려는 양 70그릇, 팔려는 양 40그릇 → 30그릇 모자람(초과수요) → 가격이 올라가.", "explain": "위 '가격을 직접 정해 보기' 그래프에서 가격을 3,000원에 놓고 확인해 봐.", "src": "노트 30·45줄"}, {"type": "short", "tag": "균형", "q": "수요와 공급이 동시에 늘면 균형가격과 균형거래량은 어떻게 될까?", "answer": "거래량은 늘어. 가격은 어느 쪽이 더 많이 움직였느냐에 따라 달라서 알 수 없어.", "explain": "'곡선 옮기기' 그래프의 마지막 두 버튼(수요가 더 많이 / 공급이 더 많이)을 번갈아 눌러 보면 가격 방향이 바뀌는 게 보여.", "src": "노트 39줄"}]}</script>
+</div></section>
+
+<section class="hb-sec" id="flash" data-nav="암기"><div class="wrap">
+  <span class="part">8부</span>
+  <h2>암기 카드</h2>
+  <p class="sub">눌러서 뒤집고, 외운 건 '외웠어'로 치워 둬.</p>
+  <script type="application/json" data-hb="flash">{"id": "sd-cards", "title": "시험 전날 카드 8장", "cards": [{"f": "수요법칙", "b": "다른 조건이 같을 때 가격 ↑ → 수요량 ↓, 가격 ↓ → 수요량 ↑", "src": "노트 10줄"}, {"f": "공급법칙", "b": "다른 조건이 같을 때 가격 ↑ → 공급량 ↑, 가격 ↓ → 공급량 ↓", "src": "노트 21줄"}, {"f": "수요'량'의 변화 vs 수요의 변화", "b": "자기 가격 때문 → 곡선 위에서 이동(수요량)<br>다른 이유 때문 → 곡선 자체가 이동(수요)", "src": "노트 12~13줄"}, {"f": "수요곡선을 옮기는 것 5가지", "b": "소득, 관련 상품 가격(대체재·보완재), 기호, 미래 가격 예상, 구매자 수", "src": "노트 14~16줄"}, {"f": "공급곡선을 옮기는 것 4가지", "b": "원자재 값, 생산 기술, 미래 가격 예상, 판매자 수", "src": "노트 24줄"}, {"f": "가격이 균형보다 높으면?", "b": "초과공급(남음) → 가격이 내려간다", "src": "노트 29줄"}, {"f": "가격이 균형보다 낮으면?", "b": "초과수요(모자람) → 가격이 올라간다", "src": "노트 30줄"}, {"f": "균형 변화 3단계", "b": "① 수요·공급 중 무엇이 움직이나<br>② 오른쪽(증가)·왼쪽(감소)<br>③ 새 균형과 옛 균형 비교", "src": "노트 34~36줄"}]}</script>
+</div></section>
+
+<section class="hb-sec" id="res" data-nav="자료" data-nodone><div class="wrap">
+  <span class="part">자료</span>
+  <h2>이 정리본은 무엇으로 만들었나</h2>
+  <ul>
+    <li><b>note.md</b> — 예시용으로 직접 쓴 경제 기초 노트 한 장(50줄). 정리본의 모든 '노트 N줄' 칩이 이 파일의 줄 번호야.</li>
+    <li>만든 순서: 노트 읽기 → 시험에 나올 것 고르기 → <code>_src/</code>에 글·문제·카드·그래프 코드 쓰기 → <code>build.py</code>로 파일 하나로 묶기 → <code>check.py</code>로 폰·노트북 화면 점검.</li>
+  </ul>
+  <div class="ext"><span class="lab">알아 둘 것</span><p>진짜 수업으로 만들 땐 근거 칩에 녹음 시각(예: <span class="ts">3주차 01:12:40</span>)이나 슬라이드 쪽(예: <span class="ts">2장 슬라이드 14쪽</span>)이 들어가.</p></div>
+</div></section>
+
+
+</main>
+<footer class="hb-foot"><div class="wrap"><p>출처: 이 폴더의 <code>note.md</code> — 예시용으로 직접 쓴 경제 기초 노트(50줄). 회색 작은 글씨 '노트 N줄'이 그 노트의 줄 번호야. 설명과 비유는 노트를 쉽게 바꿔 쓴 것뿐이고, 노트에 없는 내용은 더하지 않았어.</p><p>만든 때 2026-11-30 18:28 · <a href="https://github.com/Dongwan-Kim-Khan/jeongribon">움직이는 정리본</a>으로 만들었어요 · 문제 채점·카드 외움·읽음 기록은 이 브라우저에만 남아요(어디로도 보내지 않아요).</p></div></footer>
+<button class="totop" type="button" aria-label="맨 위로">↑</button>
+<script>window.HB = {"book": "수요와 공급 — 움직이는 정리본 (예시)", "built": "2026-11-30 18:28", "reels": null};</script>
+<script>
+/* 수요와 공급 예시 — 움직이는 그래프 (extra.js)
+   page.html 안의 빈 상자 <div class="wg" data-wg="sd" data-mode="shift|price">를 찾아 슬라이더·그래프·결과 칸을 채운다.
+   - 제목(.ttl)·설명(.how)·근거 칩은 page.html에 글로 쓰고, 여기서는 움직이는 부분만 붙인다.
+   - hanbook.js가 기본 부품을 다 그린 뒤 window.HBextra.init()을 한 번 부른다.
+   - 바깥 라이브러리 없이 SVG만 쓴다. 색은 CSS 변수(extra.css)라서 어둡게 모드도 저절로 맞는다.
+   숫자 모델은 note.md 42~44줄: Qd = 100 − 10P, Qs = −20 + 20P (P: 천 원, Q: 그릇). */
+window.HBextra = (function () {
+  "use strict";
+
+  /* ---------- 1. 숫자 모델 ---------- */
+  // 곡선을 '옮긴다' = 모든 가격에서 사려는(팔려는) 양을 shift 그릇만큼 더한다 → 그래프에서는 옆으로 평행 이동
+  var M = { a: 100, b: 10, c: -20, d: 20 };
+  function demandQ(p, shift) { return M.a + shift - M.b * p; }
+  function supplyQ(p, shift) { return M.c + shift + M.d * p; }
+  function equilibrium(dShift, sShift) {
+    var p = (M.a + dShift - M.c - sShift) / (M.b + M.d);   // 두 식이 같아지는 가격
+    return { p: p, q: demandQ(p, dShift) };
+  }
+
+  /* ---------- 2. 그림 좌표 ---------- */
+  var BOX = { w: 340, h: 250, l: 44, r: 12, t: 12, b: 38, qMax: 140, pMax: 10 };
+  function X(q) { return BOX.l + (q / BOX.qMax) * (BOX.w - BOX.l - BOX.r); }
+  function Y(p) { return BOX.t + (1 - p / BOX.pMax) * (BOX.h - BOX.t - BOX.b); }
+  var NS = "http://www.w3.org/2000/svg";
+  var uid = 0;
+
+  function el(tag, attrs, parent, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function won(p) { return (Math.round(p * 100) * 10).toLocaleString("ko-KR") + "원"; }
+  function bowls(q) { return Math.round(q) + "그릇"; }
+
+  // 축·눈금이 있는 빈 그래프. 곡선을 그릴 칸(plot, 바깥은 잘림)을 돌려준다.
+  function frame(host, label) {
+    var id = "sd-clip-" + (++uid);
+    var svg = el("svg", { viewBox: "0 0 " + BOX.w + " " + BOX.h, class: "sd", role: "img", "aria-label": label });
+    var clip = el("clipPath", { id: id }, el("defs", {}, svg));
+    el("rect", { x: BOX.l, y: BOX.t, width: X(BOX.qMax) - BOX.l, height: Y(0) - BOX.t }, clip);
+    for (var p = 2; p <= BOX.pMax; p += 2) {
+      el("line", { x1: BOX.l, x2: X(BOX.qMax), y1: Y(p), y2: Y(p), class: "grid" }, svg);
+      el("text", { x: BOX.l - 6, y: Y(p) + 4, "text-anchor": "end", class: "tick" }, svg, p);
+    }
+    for (var q = 20; q <= BOX.qMax; q += 20) {
+      el("text", { x: X(q), y: Y(0) + 15, "text-anchor": "middle", class: "tick" }, svg, q);
+    }
+    el("line", { x1: BOX.l, y1: BOX.t, x2: BOX.l, y2: Y(0), class: "axis" }, svg);
+    el("line", { x1: BOX.l, y1: Y(0), x2: X(BOX.qMax), y2: Y(0), class: "axis" }, svg);
+    el("text", { x: BOX.l - 6, y: Y(0) + 15, "text-anchor": "end", class: "tick" }, svg, 0);
+    el("text", { x: X(BOX.qMax), y: BOX.h - 3, "text-anchor": "end", class: "axl" }, svg, "거래량 Q (그릇)");
+    el("text", { x: 4, y: BOX.t + 2, class: "axl", transform: "rotate(-90 4 " + (BOX.t + 2) + ")", "text-anchor": "end", dy: "0.8em" }, svg, "가격 P (천 원)");
+    var plot = el("g", { "clip-path": "url(#" + id + ")" }, svg);
+    host.appendChild(svg);
+    return { svg: svg, plot: plot };
+  }
+
+  // 직선 하나: 가격 → 양 함수를 받아 그래프 밖까지 길게 긋고, 바깥은 clipPath가 자른다.
+  function curve(g, qOfP, cls) {
+    var p0 = -3, p1 = BOX.pMax + 3;
+    el("line", { x1: X(qOfP(p0)), y1: Y(p0), x2: X(qOfP(p1)), y2: Y(p1), class: cls }, g);
+  }
+  function point(g, q, p, cls, name) {
+    el("line", { x1: X(q), y1: Y(p), x2: X(q), y2: Y(0), class: "guide " + cls }, g);
+    el("line", { x1: BOX.l, y1: Y(p), x2: X(q), y2: Y(p), class: "guide " + cls }, g);
+    el("circle", { cx: X(q), cy: Y(p), r: 5, class: "pt " + cls }, g);
+    if (name) el("text", { x: X(q) + 8, y: Y(p) - 8, class: "pname " + cls }, g, name);
+  }
+  function curveLabels(g, dShift, sShift, prime) {
+    var pd = 0.9, qs = 126;                       // 수요는 아래쪽, 공급은 오른쪽 끝 근처에 이름표
+    el("text", { x: X(demandQ(pd, dShift)) + 4, y: Y(pd) - 6, class: "lab d" }, g, "D" + prime);
+    el("text", { x: X(qs) - 4, y: Y((qs - M.c - sShift) / M.d) - 8, class: "lab s", "text-anchor": "end" }, g, "S" + prime);
+  }
+
+  // 슬라이더 한 줄: 위에 이름과 지금 값, 아래에 폭 전체를 쓰는 슬라이더 (폰에서 손가락으로 밀기 쉽게)
+  function rangeRow(label, min, max, step, value, unitFn) {
+    var row = document.createElement("label");
+    row.className = "sd-range";
+    row.innerHTML = '<span class="top"><b class="rl"></b><output class="rv"></output></span>' +
+      '<input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '">';
+    row.querySelector(".rl").textContent = label;
+    var input = row.querySelector("input"), out = row.querySelector("output");
+    input.setAttribute("aria-label", label);
+    function show() { out.textContent = unitFn(+input.value); }
+    input.addEventListener("input", show);
+    show();
+    return { row: row, input: input, refresh: show };
+  }
+
+  /* ---------- 3. 위젯 A: 수요·공급 곡선 옮기기 (data-mode="shift") ---------- */
+  function shiftWidget(root) {
+    var base = equilibrium(0, 0);
+    var signed = function (v) { return v === 0 ? "그대로" : (v > 0 ? "+" + v + "그릇 (오른쪽 → 증가)" : v + "그릇 (왼쪽 → 감소)"); };
+    var rd = rangeRow("수요 옮기기", -30, 30, 5, 0, signed);
+    var rs = rangeRow("공급 옮기기", -30, 30, 5, 0, signed);
+    var presets = [
+      ["처음으로", 0, 0],
+      ["소득이 늘었다 (정상재)", 20, 0],
+      ["재료값이 올랐다", 0, -30],
+      ["새 기계로 더 빨리 만든다", 0, 30],
+      ["둘 다 늘었다 · 수요가 더 많이", 30, 10],
+      ["둘 다 늘었다 · 공급이 더 많이", 10, 30]
+    ];
+    var seg = document.createElement("div");
+    seg.className = "seg";
+    presets.forEach(function (pr) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "hb-btn"; b.textContent = pr[0];
+      b.addEventListener("click", function () {
+        rd.input.value = pr[1]; rs.input.value = pr[2];
+        rd.refresh(); rs.refresh(); draw();
+        seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      });
+      seg.appendChild(b);
+    });
+    var fig = frame(root, "수요·공급 그래프");
+    var out = document.createElement("div");
+    out.className = "out"; out.setAttribute("aria-live", "polite");
+    root.append(rd.row, rs.row, seg, out);
+    var layer = el("g", {}, fig.plot);
+
+    function arrow(now, before) {
+      var d = now - before;
+      return Math.abs(d) < 0.005 ? '<span class="same">그대로</span>' : d > 0 ? '<span class="up">▲</span>' : '<span class="dn">▼</span>';
+    }
+    function why(ds, ss) {
+      if (ds === 0 && ss === 0) return "슬라이더를 밀거나 위 버튼을 눌러 봐.";
+      if (ds !== 0 && ss === 0) return ds > 0 ? "수요 증가 → 가격 오름, 거래량 늘어남 <span class=\"ts\">노트 37줄</span>" : "수요 감소 → 가격 내림, 거래량 줄어듦 <span class=\"ts\">노트 37줄</span>";
+      if (ds === 0 && ss !== 0) return ss > 0 ? "공급 증가 → 가격 내림, 거래량 늘어남 <span class=\"ts\">노트 38줄</span>" : "공급 감소 → 가격 오름, 거래량 줄어듦 <span class=\"ts\">노트 38줄</span>";
+      if (ds > 0 && ss > 0) return "둘 다 늘면 거래량은 늘어. 가격은 어느 쪽이 더 많이 움직였느냐에 따라 달라져서 미리 알 수 없어 <span class=\"ts\">노트 39줄</span>";
+      return "둘 다 움직였어. 3단계로 하나씩: 수요 쪽 효과와 공급 쪽 효과를 따로 보고 합쳐 봐 <span class=\"ts\">노트 34~36줄</span>";
+    }
+    function draw() {
+      var ds = +rd.input.value, ss = +rs.input.value;
+      var e = equilibrium(ds, ss);
+      var moved = ds !== 0 || ss !== 0;
+      layer.textContent = "";
+      if (moved) {                                   // 옛 곡선·옛 균형은 흐리게
+        curve(layer, function (p) { return demandQ(p, 0); }, "d old");
+        curve(layer, function (p) { return supplyQ(p, 0); }, "s old");
+        point(layer, base.q, base.p, "old", "E");
+      }
+      curve(layer, function (p) { return demandQ(p, ds); }, "d");
+      curve(layer, function (p) { return supplyQ(p, ss); }, "s");
+      curveLabels(layer, ds, ss, ds || ss ? "′" : "");
+      point(layer, e.q, e.p, "now", moved ? "E′" : "E");
+      fig.svg.setAttribute("aria-label", "수요·공급 그래프. 균형가격 " + won(e.p) + ", 균형거래량 " + bowls(e.q));
+      out.innerHTML =
+        '<div>균형가격 <b class="big">' + won(e.p) + "</b> " + arrow(e.p, base.p) +
+        ' <span class="dim">(처음 ' + won(base.p) + ")</span></div>" +
+        '<div>균형거래량 <b class="big">' + bowls(e.q) + "</b> " + arrow(e.q, base.q) +
+        ' <span class="dim">(처음 ' + bowls(base.q) + ")</span></div>" +
+        '<p class="why">' + why(ds, ss) + "</p>";
+    }
+    function byHand() {                              // 손으로 밀면 상황 버튼 표시는 끈다
+      seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      draw();
+    }
+    rd.input.addEventListener("input", byHand);
+    rs.input.addEventListener("input", byHand);
+    draw();
+  }
+
+  /* ---------- 4. 위젯 B: 가격을 직접 정해 보기 (data-mode="price") ---------- */
+  function priceWidget(root) {
+    var e = equilibrium(0, 0);
+    var rp = rangeRow("가격 정하기", 1, 7, 0.5, 3, function (v) { return won(v); });
+    var fig = frame(root, "가격을 정했을 때 사려는 양과 팔려는 양");
+    var out = document.createElement("div");
+    out.className = "out"; out.setAttribute("aria-live", "polite");
+    root.append(rp.row, out);
+    var layer = el("g", {}, fig.plot);
+
+    function draw() {
+      var p = +rp.input.value, d = demandQ(p, 0), s = supplyQ(p, 0), gap = d - s;
+      layer.textContent = "";
+      curve(layer, function (x) { return demandQ(x, 0); }, "d");
+      curve(layer, function (x) { return supplyQ(x, 0); }, "s");
+      curveLabels(layer, 0, 0, "");
+      point(layer, e.q, e.p, "old", "E");
+      el("line", { x1: BOX.l, x2: X(BOX.qMax), y1: Y(p), y2: Y(p), class: "pline" }, layer);
+      if (Math.abs(gap) > 0.01) {                   // 사려는 양과 팔려는 양 사이 = 모자람/남음
+        el("rect", { x: X(Math.min(d, s)), y: Y(p) - 7, width: Math.abs(X(d) - X(s)), height: 14, rx: 4,
+          class: gap > 0 ? "gap short" : "gap surplus" }, layer);
+      }
+      el("circle", { cx: X(d), cy: Y(p), r: 5, class: "pt d" }, layer);
+      el("circle", { cx: X(s), cy: Y(p), r: 5, class: "pt s" }, layer);
+      fig.svg.setAttribute("aria-label", "가격 " + won(p) + "에서 사려는 양 " + bowls(d) + ", 팔려는 양 " + bowls(s));
+      var verdict;
+      if (Math.abs(gap) < 0.01) verdict = '<b class="ok">딱 맞아 → 균형!</b> 사려는 양 = 팔려는 양 <span class="ts">노트 28줄</span>';
+      else if (gap > 0) verdict = '<b class="short">' + bowls(gap) + " 모자람 (초과수요)</b> → 줄이 생기고 가격이 올라가 <span class=\"ts\">노트 30줄</span>";
+      else verdict = '<b class="surplus">' + bowls(-gap) + " 남음 (초과공급)</b> → 안 팔려서 가격이 내려가 <span class=\"ts\">노트 29줄</span>";
+      out.innerHTML =
+        '<div class="pair"><span><i class="key d"></i>사려는 양 <b>' + bowls(d) + '</b></span><span><i class="key s"></i>팔려는 양 <b>' +
+        bowls(s) + "</b></span></div><p class=\"why\">" + verdict + "</p>";
+    }
+    rp.input.addEventListener("input", draw);
+    draw();
+  }
+
+  return {
+    init: function () {
+      document.querySelectorAll('.wg[data-wg="sd"]').forEach(function (root) {
+        (root.getAttribute("data-mode") === "price" ? priceWidget : shiftWidget)(root);
+      });
+    }
+  };
+})();
+
+</script>
+<script>
+/* hanbook.js — '기말 한 권' 공용 동작 (2026-11-29)
+   - 고정 목차(현재 위치 표시·읽음 ✓), 읽기 진도, 테마, D-day, 맨 위로
+   - <script type="application/json" data-hb="종류"> 블록을 그린다:
+     compare(표) · flow(흐름) · glossary(검색 사전) · quiz(문제: mc/ox/short/essay) · flash(암기 카드) · traps(함정)
+   - 기록(푼 문제·외운 카드·읽은 부분)은 이 브라우저 localStorage에만 남는다. 없어도 페이지는 그대로 동작. */
+(function () {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const BOOK = document.body.getAttribute("data-book") || location.pathname;
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("hb:" + BOOK + ":" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("hb:" + BOOK + ":" + k, JSON.stringify(v)); } catch (e) { /* 저장 못 해도 계속 */ } },
+    del(k) { try { localStorage.removeItem("hb:" + BOOK + ":" + k); } catch (e) {} }
+  };
+  window.HBstore = store;
+
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "html") e.innerHTML = v;
+      else if (k === "text") e.textContent = v;
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    return e;
+  }
+  window.HBh = h;
+  const CIRC = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"];
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const strip = s => String(s ?? "").replace(/<[^>]+>/g, "");
+
+  /* ---------- 테마 ---------- */
+  const root = document.documentElement;
+  const savedTheme = store.get("theme", null);
+  if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  function isDark() { const t = root.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  function themeLabel(b) { b.textContent = isDark() ? "밝게" : "어둡게"; }
+
+  /* ---------- D-day ---------- */
+  function ddays() {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    $$("[data-dday]").forEach(el => {
+      const d = new Date(el.getAttribute("data-dday") + "T00:00:00");
+      const n = Math.round((d - today) / 86400000);
+      el.textContent = n > 0 ? "D-" + n : n === 0 ? "D-DAY" : "끝";
+    });
+  }
+
+  /* ---------- 목차 + 진도 ---------- */
+  function buildNav() {
+    const nav = $(".hb-nav .wrap");
+    const secs = $$("section.hb-sec[data-nav]");
+    if (!nav) return;
+    const links = nav.querySelector(".links-slot") || nav;
+    secs.forEach(s => {
+      if (!s.id) s.id = "s" + Math.random().toString(36).slice(2, 7);
+      links.append(h("a", { href: "#" + s.id, "data-for": s.id }, s.getAttribute("data-nav")));
+    });
+    // 읽음 버튼
+    const read = store.get("read", {});
+    secs.forEach(s => {
+      if (s.hasAttribute("data-nodone")) return;
+      const w = s.querySelector(":scope > .wrap") || s;
+      const btn = h("button", { type: "button", class: "hb-btn done-btn", "aria-pressed": read[s.id] ? "true" : "false" }, read[s.id] ? "다 읽음 ✓" : "이 부분 다 읽었어요");
+      btn.addEventListener("click", () => {
+        const r = store.get("read", {});
+        r[s.id] = !r[s.id]; if (!r[s.id]) delete r[s.id];
+        store.set("read", r);
+        btn.setAttribute("aria-pressed", r[s.id] ? "true" : "false");
+        btn.textContent = r[s.id] ? "다 읽음 ✓" : "이 부분 다 읽었어요";
+        progress();
+      });
+      w.append(h("div", { class: "done-row" }, btn));
+    });
+    progress();
+    // 현재 위치
+    const navLinks = $$(".hb-nav a[data-for]");
+    const io = new IntersectionObserver(ents => {
+      ents.forEach(en => {
+        if (en.isIntersecting) {
+          navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("data-for") === en.target.id));
+          const on = navLinks.find(a => a.classList.contains("on"));
+          if (on && on.scrollIntoView) { const p = on.parentElement; const x = on.offsetLeft - p.clientWidth / 2 + on.clientWidth / 2; p.scrollTo({ left: x, behavior: "smooth" }); }
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    secs.forEach(s => io.observe(s));
+    // 스크롤 막대 + 맨 위로
+    const bar = $(".hb-bar i"), top = $(".totop");
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (bar) bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+      if (top) top.classList.toggle("show", scrollY > 900);
+    };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    if (top) top.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+  }
+  function progress() {
+    const secs = $$("section.hb-sec[data-nav]:not([data-nodone])");
+    const read = store.get("read", {});
+    const n = secs.filter(s => read[s.id]).length;
+    $$(".hb-nav a[data-for]").forEach(a => a.classList.toggle("read", !!read[a.getAttribute("data-for")]));
+    $$("[data-progress]").forEach(el => {
+      const t = el.querySelector(".track i"), l = el.querySelector(".lbl");
+      if (t) t.style.width = (secs.length ? n / secs.length * 100 : 0) + "%";
+      if (l) l.textContent = `${n} / ${secs.length} 부분 읽음`;
+    });
+  }
+
+  /* ---------- 표 ---------- */
+  function renderCompare(spec) {
+    const hl = spec.highlightCol;
+    const t = h("table");
+    if (spec.title) t.append(h("caption", { html: spec.title }));
+    if (spec.headers) t.append(h("thead", null, h("tr", null, spec.headers.map((x, i) => h("th", { html: x, class: i === hl ? "hl" : null, style: spec.colWidths ? "width:" + spec.colWidths[i] : null })))));
+    const tb = h("tbody");
+    (spec.rows || []).forEach(r => {
+      const cells = Array.isArray(r) ? r : r.cells;
+      tb.append(h("tr", { class: r.hl ? "hl" : null }, cells.map((x, i) => h("td", { html: x, class: i === hl ? "hl" : null }))));
+    });
+    t.append(tb);
+    const w = h("div", { class: "tbl" + (spec.narrow ? " narrow" : "") }, t);
+    if (spec.note) w.append(h("p", { class: "note", html: spec.note }));
+    if (spec.source && spec.source.ref) w.append(h("div", { class: "src" }, "근거 " + spec.source.ref));
+    return w;
+  }
+
+  /* ---------- 흐름 ---------- */
+  function renderFlow(spec) {
+    const w = h("div", { class: "flow" });
+    if (spec.title) w.append(h("div", { class: "ttl", html: spec.title }));
+    w.append(h("ol", null, (spec.steps || []).map((s, i) => h("li", { class: s.tone || null },
+      h("span", { class: "n" }, s.num || String(i + 1)), h("b", { html: s.title || "" }), s.body ? h("span", { class: "b", html: s.body }) : null))));
+    if (spec.note) w.append(h("p", { class: "note", html: spec.note }));
+    if (spec.source && spec.source.ref) w.append(h("p", { class: "note" }, "근거 " + spec.source.ref));
+    return w;
+  }
+
+  /* ---------- 용어 사전 ---------- */
+  const GL_ROWS = [["easy", "쉽게"], ["real", "정확히"], ["ex", "예"], ["exam", "시험에서"], ["src", "근거"]];
+  function renderGlossary(spec) {
+    const w = h("div", { class: "gl" });
+    const input = h("input", { type: "search", placeholder: spec.placeholder || "용어 찾기 (예: 환율, NCO, 승수)", "aria-label": "용어 찾기" });
+    const count = h("p", { class: "gl-count" });
+    const body = h("div");
+    w.append(h("div", { class: "gl-search" }, input), count, body);
+    const groups = spec.groups || [{ name: "", terms: spec.terms || [] }];
+    const total = groups.reduce((a, g) => a + g.terms.length, 0);
+    function hi(text, q) {
+      if (!q) return text;
+      const plain = String(text);
+      const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      return plain.split(/(<[^>]+>)/).map(part => part.startsWith("<") ? part : part.replace(re, "<mark>$1</mark>")).join("");
+    }
+    function draw() {
+      const q = input.value.trim();
+      const ql = q.toLowerCase();
+      body.innerHTML = ""; let shown = 0;
+      groups.forEach(g => {
+        const hits = g.terms.filter(t => !ql || strip([t.t, t.en, t.easy, t.real, t.ex, t.exam, (t.alias || []).join(" ")].join(" ")).toLowerCase().includes(ql));
+        if (!hits.length) return;
+        shown += hits.length;
+        if (g.name) body.append(h("h3", { class: "gl-group", html: g.name }));
+        body.append(h("div", { class: "gl-terms" }, hits.map(t => {
+          const dl = h("dl");
+          GL_ROWS.forEach(([k, lab]) => { if (t[k]) dl.append(h("div", null, h("dt", null, lab), h("dd", { html: hi(t[k], q) }))); });
+          return h("div", { class: "gl-term", id: t.id || null }, h("h4", { html: hi(t.t, q) + (t.en ? ` <span class="en">${hi(t.en, q)}</span>` : "") }), dl);
+        })));
+      });
+      count.textContent = q ? `${total}개 중 ${shown}개` : `용어 ${total}개`;
+      if (!shown) body.append(h("p", { class: "gl-empty" }, "맞는 용어가 없어요. 다른 말로 찾아 보세요."));
+    }
+    input.addEventListener("input", draw);
+    draw();
+    return w;
+  }
+
+  /* ---------- 문제 ---------- */
+  const norm = s => String(s ?? "").toLowerCase().replace(/<[^>]+>/g, "").replace(/[\s·・,.\-–—_'"“”‘’()（）\[\]{}<>/:;!?~]/g, "");
+  function typedOk(v, it) {
+    const acc = (it.accept && it.accept.length ? it.accept : [])
+      .concat([strip(it.answer)], (strip(it.answer).match(/[^()（）/]+/g) || []))
+      .map(norm).filter(x => x.length >= 2);
+    const n = norm(v);
+    return acc.some(a => n === a || (a.length >= 2 && n.includes(a) && n.length <= a.length + 6));
+  }
+  window.HBtypedOk = typedOk;
+  function renderQuiz(spec) {
+    const id = spec.id || "quiz";
+    const items = (spec.items || []).map((it, i) => ({ ...it, _k: String(it.id ?? i + 1) }));
+    let res = store.get("qz:" + id, {});           // {key: "ok"|"bad"}
+    const pageSize = spec.pageSize || 0;
+    const tags = spec.tagFilter ? Array.from(new Set(items.map(it => it.tag).filter(Boolean))) : [];
+    const state = { tag: "", flag: false, wrong: false, todo: false, shuffle: false, shown: pageSize || items.length, order: items.map((_, i) => i) };
+    const w = h("div", { class: "qz", id: "qz-" + id });
+    const score = h("div", { class: "qz-score" });
+    w.append(h("div", { class: "qz-head" }, spec.title ? h("div", { class: "ttl", html: spec.title }) : null, score));
+    if (spec.intro) w.append(h("p", { class: "dim", html: spec.intro }));
+    const ctrl = h("div", { class: "qz-ctrl" });
+    if (tags.length) {
+      const sel = h("select", { "aria-label": spec.tagLabel || "범위" }, h("option", { value: "" }, (spec.tagLabel || "범위") + ": 전체"), tags.map(t => h("option", { value: t }, t)));
+      sel.addEventListener("change", () => { state.tag = sel.value; state.shown = pageSize || items.length; draw(); });
+      ctrl.append(sel);
+    }
+    function toggle(label, key) {
+      const cb = h("input", { type: "checkbox" });
+      cb.addEventListener("change", () => { state[key] = cb.checked; if (key === "shuffle") reshuffle(); state.shown = pageSize || items.length; draw(); });
+      return h("label", null, cb, label);
+    }
+    if (spec.flagLabel) ctrl.append(toggle(spec.flagLabel, "flag"));
+    ctrl.append(toggle("틀린 것만", "wrong"), toggle("안 푼 것만", "todo"));
+    if (items.length > 8) ctrl.append(toggle("섞기", "shuffle"));
+    const showAll = h("button", { type: "button", class: "hb-btn" }, "답 모두 보기");
+    let allOpen = false;
+    showAll.addEventListener("click", () => { allOpen = !allOpen; showAll.textContent = allOpen ? "답 모두 숨기기" : "답 모두 보기"; draw(); });
+    const reset = h("button", { type: "button", class: "hb-btn" }, "기록 지우기");
+    reset.addEventListener("click", () => { if (!confirm("이 문제 묶음의 채점 기록을 지울까요?")) return; res = {}; store.set("qz:" + id, res); draw(); });
+    ctrl.append(showAll, reset);
+    w.append(ctrl);
+    const list = h("div", { class: "qz-list" });
+    const more = h("div", { class: "qz-more" });
+    w.append(list, more);
+
+    function reshuffle() {
+      state.order = items.map((_, i) => i);
+      if (state.shuffle) for (let i = state.order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [state.order[i], state.order[j]] = [state.order[j], state.order[i]]; }
+    }
+    function mark(it, v) { res[it._k] = v; store.set("qz:" + id, res); updScore(); }
+    function updScore() {
+      const pool = items.filter(it => !state.tag || it.tag === state.tag);
+      const ok = pool.filter(it => res[it._k] === "ok").length, bad = pool.filter(it => res[it._k] === "bad").length;
+      score.innerHTML = `<span class="okc">맞음 <b>${ok}</b></span><span class="badc">틀림 <b>${bad}</b></span><span>남음 <b>${pool.length - ok - bad}</b></span><span>전체 <b>${pool.length}</b></span>`;
+    }
+    function answerBox(it) {
+      const box = h("div", { class: "qi-ans" });
+      if (it.type === "mc") box.append(h("p", null, h("span", { class: "a" }, "정답 " + CIRC[it.answer - 1])));
+      else if (it.type === "ox") box.append(h("p", null, h("span", { class: "a" }, "정답 " + it.answer)));
+      else if (it.answer) box.append(h("p", { html: `<span class="a">답</span> ${it.answer}` }));
+      if (it.outline) box.append(h("p", { html: "<b>답안 뼈대</b>" }), h("ol", null, it.outline.map(x => h("li", { html: x }))));
+      if (it.keywords) box.append(h("p", { html: "<b>꼭 쓸 말</b> " + it.keywords.map(k => `<span class="chip">${k}</span>`).join(" ") }));
+      if (it.explain) box.append(h("div", { html: it.explain }));
+      if (it.src) box.append(h("span", { class: "src" }, "근거 " + strip(it.src)));
+      return box;
+    }
+    function card(it, idx) {
+      const r = res[it._k];
+      const el = h("div", { class: "qi" + (r ? " " + r : ""), id: "q-" + id + "-" + it._k });
+      const head = h("div", { class: "qi-h" }, h("span", { class: "no" }, it.num || ((spec.numPrefix || "") + (idx + 1) + ".")));
+      if (it.tag) head.append(h("span", { class: "tg" }, it.tag));
+      if (it.flag) head.append(h("span", { class: "tg cov" }, it.flag));
+      if (it.sub) head.append(h("span", { class: "tg" }, it.sub));
+      head.append(h("span", { class: "st" }, r === "ok" ? "맞음" : r === "bad" ? "틀림" : ""));
+      el.append(head, h("div", { class: "qi-q", html: it.q }));
+      (it.img || []).forEach(src => el.append(h("div", { class: "qi-img" }, h("img", { src, alt: "문제 그림", loading: "lazy" }))));
+      const reveal = !!r || allOpen;
+      if (it.type === "mc") {
+        const ul = h("ul", { class: "qi-ops" });
+        (it.options || []).forEach((op, i) => {
+          const b = h("button", { type: "button" }, h("span", { class: "c" }, CIRC[i]), h("span", { html: op }));
+          if (reveal) { b.disabled = true; if (i + 1 === it.answer) b.classList.add("right"); if (r === "bad" && it._pick === i + 1) b.classList.add("wrong"); }
+          b.addEventListener("click", () => { it._pick = i + 1; mark(it, i + 1 === it.answer ? "ok" : "bad"); el.replaceWith(card(it, idx)); });
+          ul.append(h("li", null, b));
+        });
+        el.append(ul);
+      } else if (it.type === "ox") {
+        const box = h("div", { class: "qi-ox" });
+        ["O", "X"].forEach(v => {
+          const b = h("button", { type: "button" }, v);
+          if (reveal) { b.disabled = true; if (v === it.answer) b.classList.add("right"); else if (r === "bad" && it._pick === v) b.classList.add("wrong"); }
+          b.addEventListener("click", () => { it._pick = v; mark(it, v === it.answer ? "ok" : "bad"); el.replaceWith(card(it, idx)); });
+          box.append(b);
+        });
+        el.append(box);
+      } else if (it.type === "type") {
+        // 직접 써서 채점: 설명을 보고 용어를 친다 (띄어쓰기·대소문자·괄호 무시)
+        const box = h("div", { class: "qi-type" });
+        if (!reveal) {
+          const inp = h("input", { type: "text", placeholder: it.placeholder || "용어를 써 봐", "aria-label": "답 쓰기", autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
+          const go = h("button", { type: "button", class: "hb-btn pri" }, "확인");
+          const giveup = h("button", { type: "button", class: "hb-btn" }, "모르겠어");
+          const check = () => { const v = inp.value; if (!v.trim()) { inp.focus(); return; } it._typed = v; mark(it, typedOk(v, it) ? "ok" : "bad"); el.replaceWith(card(it, idx)); };
+          go.addEventListener("click", check);
+          inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); check(); } });
+          giveup.addEventListener("click", () => { it._typed = ""; mark(it, "bad"); el.replaceWith(card(it, idx)); });
+          box.append(inp, go, giveup);
+        } else if (it._typed != null) {
+          box.append(h("span", { class: "qi-note" }, "내가 쓴 답: " + (it._typed || "(모름)")));
+          if (r === "bad" && it._typed) {
+            const fix = h("button", { type: "button", class: "hb-btn" }, "같은 말이야 → 맞음");
+            fix.addEventListener("click", () => { mark(it, "ok"); el.replaceWith(card(it, idx)); });
+            box.append(fix);
+          }
+        }
+        el.append(box);
+      } else {
+        // short / essay: 먼저 머리로 답 → 답 보기 → 스스로 채점
+        const act = h("div", { class: "qi-act" });
+        if (!reveal && !it._open) {
+          const b = h("button", { type: "button", class: "hb-btn pri" }, it.type === "essay" ? "답안 뼈대 보기" : "답 보기");
+          b.addEventListener("click", () => { it._open = true; el.replaceWith(card(it, idx)); });
+          act.append(b, h("span", { class: "qi-note" }, "먼저 소리 내 답해 보고 눌러요"));
+        } else {
+          const okb = h("button", { type: "button", class: "hb-btn", "aria-pressed": r === "ok" ? "true" : "false" }, "맞혔어요");
+          const badb = h("button", { type: "button", class: "hb-btn", "aria-pressed": r === "bad" ? "true" : "false" }, "틀렸어요");
+          okb.addEventListener("click", () => { mark(it, "ok"); el.replaceWith(card(it, idx)); });
+          badb.addEventListener("click", () => { mark(it, "bad"); el.replaceWith(card(it, idx)); });
+          act.append(h("span", { class: "qi-note" }, "스스로 채점:"), okb, badb);
+        }
+        el.append(act);
+      }
+      if (reveal || it._open) {
+        el.append(answerBox(it));
+        if (r && (it.type === "mc" || it.type === "ox" || it.type === "type")) {
+          const again = h("button", { type: "button", class: "hb-btn" }, "다시 풀기");
+          again.addEventListener("click", () => { delete res[it._k]; store.set("qz:" + id, res); updScore(); it._pick = null; el.replaceWith(card(it, idx)); });
+          el.append(h("div", { class: "qi-act" }, again));
+        }
+      }
+      return el;
+    }
+    function draw() {
+      list.innerHTML = ""; more.innerHTML = "";
+      const pool = state.order.map(i => [items[i], i]).filter(([it]) =>
+        (!state.tag || it.tag === state.tag) && (!state.flag || it.flag) &&
+        (!state.wrong || res[it._k] === "bad") && (!state.todo || !res[it._k]));
+      pool.slice(0, state.shown).forEach(([it, i]) => list.append(card(it, i)));
+      if (!pool.length) list.append(h("p", { class: "qz-empty" }, state.wrong ? "틀린 문제가 없어요." : "조건에 맞는 문제가 없어요."));
+      if (pool.length > state.shown) {
+        const b = h("button", { type: "button", class: "hb-btn" }, `${Math.min(pageSize, pool.length - state.shown)}문제 더 보기 (남은 ${pool.length - state.shown})`);
+        b.addEventListener("click", () => { state.shown += pageSize; draw(); });
+        more.append(b);
+      }
+      updScore();
+    }
+    draw();
+    return w;
+  }
+
+  /* ---------- 암기 카드 ---------- */
+  function renderFlash(spec) {
+    const id = spec.id || "flash";
+    let known = store.get("fc:" + id, {});
+    const w = h("div", { class: "fcw" });
+    const info = h("span", { class: "dim" });
+    const only = h("input", { type: "checkbox" });
+    const head = h("div", { class: "fc-head" }, spec.title ? h("div", { class: "ttl", html: spec.title }) : null, info,
+      h("label", { class: "hb-btn" }, only, " 못 외운 것만"));
+    const flipAll = h("button", { type: "button", class: "hb-btn" }, "전부 뒤집기");
+    head.append(flipAll);
+    const grid = h("div", { class: "fc-grid" });
+    w.append(head, grid);
+    let flipped = false;
+    function draw() {
+      grid.innerHTML = "";
+      const cards = (spec.cards || []).map((c, i) => [c, String(c.id ?? i)]).filter(([c, k]) => !only.checked || !known[k]);
+      cards.forEach(([c, k]) => {
+        const fc = h("div", { class: "fc" + (known[k] ? " known" : "") + (flipped ? " flip" : ""), tabindex: "0", role: "button", "aria-label": strip(c.f) + " 카드 뒤집기" });
+        const kb = h("button", { type: "button", class: "hb-btn kbtn", "aria-pressed": known[k] ? "true" : "false" }, known[k] ? "다시 볼래" : "외웠어");
+        kb.addEventListener("click", e => { e.stopPropagation(); if (known[k]) delete known[k]; else known[k] = 1; store.set("fc:" + id, known); draw(); });
+        fc.append(h("div", { class: "in" },
+          h("div", { class: "face front" }, h("b", { html: c.f }), h("span", { class: "hint" }, "눌러서 뒤집기")),
+          h("div", { class: "face back" }, h("div", { html: c.b }), c.src ? h("span", { class: "src" }, strip(c.src)) : null)), kb);
+        const flip = () => fc.classList.toggle("flip");
+        fc.addEventListener("click", flip);
+        fc.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+        grid.append(fc);
+      });
+      const n = Object.keys(known).length, t = (spec.cards || []).length;
+      info.textContent = `${t}장 중 ${Math.min(n, t)}장 외움`;
+      if (!cards.length) grid.append(h("p", { class: "dim" }, "다 외웠어요! 체크를 끄면 전부 다시 볼 수 있어요."));
+    }
+    only.addEventListener("change", draw);
+    flipAll.addEventListener("click", () => { flipped = !flipped; flipAll.textContent = flipped ? "전부 앞면" : "전부 뒤집기"; draw(); });
+    draw();
+    return w;
+  }
+
+  /* ---------- 함정 ---------- */
+  function renderTraps(spec) {
+    const w = h("div");
+    const allBtn = h("button", { type: "button", class: "hb-btn" }, "바른 답 전부 펼치기");
+    const list = h("div", { class: "trap-list" });
+    w.append(h("div", { class: "qz-head" }, spec.title ? h("div", { class: "ttl", html: spec.title }) : null, allBtn), list);
+    (spec.rows || []).forEach(r => {
+      const [wrong, right, src, tag] = Array.isArray(r) ? r : [r.wrong, r.right, r.src, r.tag];
+      const t = h("div", { class: "trap" });
+      const btn = h("button", { type: "button", class: "w", "aria-expanded": "false" }, h("span", { class: "x" }, "✗"), h("span", { html: wrong }), h("span", { class: "tg" }, tag || "바른 답"));
+      btn.addEventListener("click", () => { t.classList.toggle("open"); btn.setAttribute("aria-expanded", t.classList.contains("open")); });
+      t.append(btn, h("div", { class: "r", html: `<span class="o">✓</span>${right}${src ? ` <span class="ts">${esc(strip(src))}</span>` : ""}` }));
+      list.append(t);
+    });
+    let open = false;
+    allBtn.addEventListener("click", () => { open = !open; $$(".trap", list).forEach(t => t.classList.toggle("open", open)); allBtn.textContent = open ? "전부 접기" : "바른 답 전부 펼치기"; });
+    return w;
+  }
+
+  /* ---------- 릴스 링크 ---------- */
+  function reels() {
+    const R = (window.HB && window.HB.reels) || null;
+    $$("a[data-reel]").forEach(a => {
+      const id = a.getAttribute("data-reel");
+      if (!R || !R.base || !R.base.length) { a.removeAttribute("href"); a.classList.add("alt"); return; }
+      a.href = R.base[0].url + "#" + id;
+      a.classList.add("reel");
+      if (!a.textContent.trim()) a.textContent = (R.items && R.items[id]) || "릴스";
+      a.title = "넘김에서 보기 (" + R.base[0].label + ")";
+    });
+    // 서버 바로가기: <a data-reel-base="0">넘김(옛 노트북)</a> · <a data-reel-base="1">이 노트북</a>
+    $$("a[data-reel-base]").forEach(a => {
+      const b = R && R.base && R.base[+a.getAttribute("data-reel-base")];
+      if (b) { a.href = b.url; if (!a.textContent.trim()) a.textContent = b.label; } else a.remove();
+    });
+  }
+
+  const RENDER = { compare: renderCompare, flow: renderFlow, glossary: renderGlossary, quiz: renderQuiz, flash: renderFlash, traps: renderTraps };
+  window.HBrender = RENDER;
+
+  function init() {
+    $$('script[type="application/json"][data-hb]').forEach(sc => {
+      const kind = sc.getAttribute("data-hb");
+      let el;
+      try {
+        const spec = JSON.parse(sc.textContent || "{}");
+        const fn = RENDER[kind] || (window.HBextra && window.HBextra[kind]);
+        if (!fn) throw new Error("모르는 부품: " + kind);
+        el = fn(spec, sc);
+      } catch (err) {
+        el = h("div", { class: "warn" }, "부품(" + kind + ") 오류: " + err.message);
+        console.error(err);
+      }
+      if (el) sc.insertAdjacentElement("afterend", el);
+    });
+    if (window.HBextra && typeof window.HBextra.init === "function") {
+      try { window.HBextra.init(); } catch (err) { console.error(err); }
+    }
+    buildNav();
+    ddays();
+    reels();
+    const tb = $("#hb-theme");
+    if (tb) { themeLabel(tb); tb.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; root.setAttribute("data-theme", next); store.set("theme", next); themeLabel(tb); window.dispatchEvent(new Event("hb:theme")); }); }
+    const ts = $("#hb-ts");
+    if (ts) {
+      const hide = store.get("hidets", false);
+      document.body.classList.toggle("hide-ts", hide); ts.setAttribute("aria-pressed", hide ? "false" : "true");
+      ts.addEventListener("click", () => { const now = !document.body.classList.contains("hide-ts"); document.body.classList.toggle("hide-ts", now); store.set("hidets", now); ts.setAttribute("aria-pressed", now ? "false" : "true"); });
+    }
+    if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+    window.__hbDone = true;
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+</script>
+</body>
+</html>
